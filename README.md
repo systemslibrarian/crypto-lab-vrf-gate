@@ -8,9 +8,9 @@ The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-
 
 ## When to Use It
 
-- Use it to teach validator selection or randomness beacons in proof-of-stake systems. The demo shows why a VRF gives unique verifiable contributions while a VDF delays strategic prediction.
+- Use it to teach validator selection or randomness beacons in proof-of-stake systems. The VRF produces a verifiable contribution. The toy VDF illustrates sequential evaluation, but its public factors let participants compute the outcome early.
 - Use it to compare deterministic public-key randomness against plain hashing. The VRF exhibit shows that the same key and input always yield the same verifiable output, which a plain hash cannot restrict to one producer.
-- Use it to explain last-reveal bias in commit-reveal protocols. The beacon simulation shows how withholding changes the RANDAO branch and why the VDF turns that into a blind choice.
+- Use it to explain last-reveal bias in commit-reveal protocols. Compare the mixes with and without the final contribution. The toy VDF leaves both outcomes predictable to the final participant.
 - Use it to inspect VDF proof-verification structure and the shape of the evaluate/verify asymmetry. The exhibit exposes the delay slider, progress bar, and verification path directly in the browser — but read the timings as illustration only, since this modulus provides no real sequential work.
 - Do NOT use it as a production cryptography library. The implementation is educational, the VDF modulus has publicly known factors and therefore enforces no delay at all, and nothing here is post-quantum-secure or hardened for deployment.
 
@@ -18,7 +18,7 @@ The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-
 
 **[systemslibrarian.github.io/crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)**
 
-In the browser you can generate and verify VRF outputs, run the VDF with a live delay progress bar, and simulate a RANDAO-style beacon round with optional malicious withholding. The demo exposes the VRF input field, the VDF delay slider, the validator-count slider, and the malicious-validator toggle so the user can change parameters and observe the proof flow directly. There is no encrypt/decrypt path in this demo because the code is about verifiable randomness and delay, not confidentiality.
+The VRF comparison accepts any text, including the empty string. Its byte count describes the two outputs you computed. One comparison cannot establish pseudorandomness. In the browser you can generate and verify VRF outputs, run the VDF with a live delay progress bar, and simulate a RANDAO-style beacon round with optional malicious withholding. The demo exposes the VRF input field, the VDF delay slider, the validator-count slider, and the malicious-validator toggle so the user can change parameters and observe the proof flow directly. There is no encrypt/decrypt path in this demo because the code is about verifiable randomness and delay, not confidentiality.
 
 ## What Can Go Wrong
 
