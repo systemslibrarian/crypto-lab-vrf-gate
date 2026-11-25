@@ -212,6 +212,25 @@ test('the pseudorandomness card reports a byte difference the page can be held t
   expect(claimed).toBeGreaterThan(24);
 });
 
+test('clearing the comparison selects the empty string and preserves it on later computations', async ({ page, errors }) => {
+  void errors;
+  await open(page);
+  const comparison = page.locator('#vrf-alpha-compare');
+  const card = page.locator('#vrf-compare-result');
+  await comparison.fill('');
+  await page.locator('#vrf-compute').click();
+  await expect(card).toContainText('α′ = ""');
+  const prefixes = [...(await card.innerText()).matchAll(/β = ([0-9a-f]{12}\.\.\.[0-9a-f]{12})/g)];
+  expect(prefixes).toHaveLength(2);
+  await computeVrf(page, '');
+  await expect(card).toContainText('α′ is identical to α');
+  expect(shortHex(await text(page, '#vrf-beta'))).toBe(prefixes[1][1]);
+  await computeVrf(page, ' ');
+  await expect(comparison).toHaveValue('');
+  await expect(card).toContainText('β bytes differ');
+  await expect(card).toContainText('one comparison cannot establish');
+});
+
 test('an alpha-prime identical to alpha is called determinism, not pseudorandomness', async ({
   page,
   errors,

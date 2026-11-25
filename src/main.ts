@@ -365,8 +365,8 @@ function renderApp(): void {
               <label for="vrf-alpha-compare">Compare against α′</label>
               <input id="vrf-alpha-compare" type="text" aria-describedby="vrf-alpha-compare-note" />
               <p id="vrf-alpha-compare-note" class="tiny-note">
-                Starts as your α with one character changed, and follows α until you edit it. Type
-                anything here — the pseudorandomness claim is about a difference <em>you</em> chose.
+                The suggested input follows α until you edit it. Clear this field to compare with
+                the empty string. Spaces count as input.
               </p>
             </div>
             <div class="info-strip">
@@ -917,7 +917,7 @@ async function populateVrfForAlpha(alphaText: string): Promise<void> {
   // inputs give unrelated outputs" claim was never about a change you made.
   const comparisonField = requireElement<HTMLInputElement>('#vrf-alpha-compare');
 
-  if (!appState.vrf.comparisonEdited || comparisonField.value.length === 0) {
+  if (!appState.vrf.comparisonEdited) {
     comparisonField.value = nearbyAlpha(alphaText);
   }
 
@@ -960,8 +960,8 @@ async function populateVrfForAlpha(alphaText: string): Promise<void> {
   const differingBytes = countDifferingBytes(output.beta, changedOutput.beta);
   const verdict =
     comparisonText === alphaText
-      ? 'α′ is identical to α, so β is identical too — that is determinism. Change one character to see pseudorandomness.'
-      : `${differingBytes} of ${output.beta.length} β bytes differ. Nothing about how close α and α′ are is visible in the outputs.`;
+      ? 'α′ is identical to α, so β is identical too — that is determinism. Change an input to compare the two outputs.'
+      : `${differingBytes} of ${output.beta.length} β bytes differ. This count describes this pair of outputs. Pseudorandomness is a security property that one comparison cannot establish.`;
   requireElement<HTMLElement>('#vrf-compare-result').textContent =
     `α = "${alphaText}" -> β = ${shortHex(output.beta)}; α′ = "${comparisonText}" -> β = ${shortHex(changedOutput.beta)}. ${verdict}`;
   setStatus(requireElement<HTMLElement>('#vrf-verify-status'), VRF_VERIFY_IDLE, 'neutral');
