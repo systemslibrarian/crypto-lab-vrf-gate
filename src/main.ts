@@ -100,7 +100,7 @@ const deploymentCards = [
   {
     title: 'Ethereum RANDAO (VDF not shipped)',
     detail:
-      'RANDAO is live on the beacon chain for validator shuffling and committee selection, and it carries the last-revealer bias this page demonstrates. The VDF that was meant to remove that bias was never deployed: the VDF Alliance ASIC programme that Ethereum backed has published nothing since 2020.',
+      'Ethereum block proposers BLS-sign the current epoch. The beacon chain verifies the reveal and XORs its hash into the randomness mix. The browser simulation uses its own VRF outputs to illustrate the contribution pattern.',
     note: 'Use: beacon-chain randomness. Status: RANDAO deployed; the VDF layer remains a research proposal, not a mainnet primitive.',
   },
   {
@@ -118,8 +118,8 @@ const deploymentCards = [
   {
     title: 'Cardano Ouroboros',
     detail:
-      'Cardano uses VRFs to determine slot leadership and committee assignments with deterministic verifiability.',
-    note: 'Use: slot leader selection. RFC 9381-standardized VRF family relevance is direct here.',
+      'Cardano’s Praos implementation evaluates its own VRF on the slot and epoch nonce. A stake-dependent threshold determines whether a pool is eligible to propose a block.',
+    note: 'Use: slot leader selection. This exhibit uses P-256 and a different proof encoding.',
   },
   {
     title: 'Algorand',
@@ -279,8 +279,9 @@ function renderApp(): void {
           <h1 class="cl-hero-title">VRF + VDF</h1>
           <p class="cl-hero-sub">ECVRF · RFC 9381 · Wesolowski VDF</p>
           <p class="cl-hero-desc">
-            Compute and publicly verify a keyed VRF output, run a sequential time-lock VDF, then chain
-            both into a live RANDAO + VDF randomness beacon you can watch resist withholding.
+            Compute and publicly verify a keyed VRF output, then see how withholding changes a toy
+            beacon. Its VDF illustrates a delay construction. Its public factors leave both outcomes
+            predictable before the reveal deadline.
           </p>
         </div>
         <aside class="cl-hero-why" aria-label="Why it matters">
@@ -300,7 +301,7 @@ function renderApp(): void {
           <p class="section-index">Start here</p>
           <h2>New to verifiable randomness?</h2>
           <p>
-            Two tools, one job: produce randomness nobody can rig and everybody can check. Read the
+            Compare two tools for making a randomness contribution and its processing publicly checkable. Read the
             plain-language idea first — then expand any <strong>“See the math”</strong> panel for the
             real construction, with live values from your own run.
           </p>
@@ -309,26 +310,25 @@ function renderApp(): void {
           <article class="primer-card">
             <h3>VRF — a keyed, checkable hash</h3>
             <p>
-              A secret key turns an input α into an output β that looks random, plus a proof π. Anyone
-              holding the public key can confirm β is the one true output for (key, α), yet nobody can
-              predict β without the key.
+              A producer uses the secret key and input α to compute output β and proof π. A verifier uses
+              the public key, α and π. A valid proof yields β, which this lab compares with the displayed
+              value. Before the proof or output is known, β is pseudorandom to an observer without the secret key under the VRF assumptions.
             </p>
           </article>
           <article class="primer-card">
-            <h3>VDF — a clock you can’t fast-forward</h3>
+            <h3>VDF — verifiable sequential work</h3>
             <p>
-              Producing the output takes a fixed number of <em>sequential</em> steps; no amount of
-              parallel hardware speeds it up. Checking the answer afterward is near-instant. It proves
-              real time elapsed — provided nobody knows how the modulus factors, which is exactly the
-              provision Exhibit 2's toy parameters fail.
+              With suitable group parameters and a sequentiality assumption, computing the output requires
+              a sequence of dependent steps. Verification takes less work. Elapsed time depends on the
+              evaluator’s hardware. Exhibit 2 uses public factors, so its sequence is optional.
             </p>
           </article>
           <article class="primer-card">
             <h3>Why both?</h3>
             <p>
-              A VRF stops you forging randomness. A VDF stops you <em>previewing</em> it in time to
-              cheat. Chained together they make a public beacon that resists grinding and
-              last-reveal bias.
+              A VRF proof binds a contribution to a key and an input. A VDF can limit early prediction
+              if evaluating either candidate takes longer than the reveal window. Participants can
+              still withhold, and the toy VDF provides no enforced delay.
             </p>
           </article>
         </div>
@@ -338,7 +338,7 @@ function renderApp(): void {
           <div><dt>π pi</dt><dd>the proof that β is correct for (pk, α)</dd></div>
           <div><dt>H</dt><dd>α hashed onto a curve point</dd></div>
           <div><dt>Γ gamma</dt><dd>secret key × H; β is its hash</dd></div>
-          <div><dt>RANDAO</dt><dd>XOR of many validators’ VRF outputs</dd></div>
+          <div><dt>RANDAO</dt><dd>in this simulation, XOR of revealed VRF outputs</dd></div>
         </dl>
       </section>
 
@@ -447,7 +447,7 @@ function renderApp(): void {
           <article class="pane-card verifier-card">
             <div class="pane-header">
               <span class="pane-label">Verifier</span>
-              <span class="tiny-note">Anyone with the public key can check the proof</span>
+              <span class="tiny-note">Check the proof for this public key and input</span>
             </div>
             <div class="field-group">
               <label for="vrf-verify-alpha">Input α</label>
@@ -647,15 +647,15 @@ If C dislikes final_1, C withholds.
 Result: the final randomness is biased.</pre>
           </article>
           <article class="timeline-card good">
-            <h3>RANDAO followed by VDF</h3>
-            <pre class="timeline-block">Reveal closes.
-RANDAO mix is fixed.
+            <h3>RANDAO followed by a conditional VDF delay</h3>
+            <pre class="timeline-block">The last participant can still reveal or withhold.
+If neither VDF outcome can be computed within
+the reveal window, this choice cannot use the
+final delayed values. After the deadline, the
+selected mix determines the VDF input.
 
-Now the attacker still has a binary choice,
-but cannot know which branch gives the preferred
-future outcome without evaluating the VDF first.
-
-The delay turns strategic choice into blind choice.</pre>
+The toy’s public factors leave both outcomes
+predictable within the reveal window.</pre>
           </article>
         </div>
       </section>
@@ -744,20 +744,19 @@ The delay turns strategic choice into blind choice.</pre>
               </tr>
             </thead>
             <tbody>
-              <tr><th scope="row">Key required?</th><td>Yes</td><td>No</td></tr>
+              <tr><th scope="row">Secret key required to produce?</th><td>Yes</td><td>No</td></tr>
               <tr><th scope="row">Deterministic output?</th><td>Yes</td><td>Yes</td></tr>
               <tr><th scope="row">Verifiable?</th><td>Yes</td><td>Yes</td></tr>
-              <tr><th scope="row">Unpredictable without secret?</th><td>Yes</td><td>Only after T sequential steps</td></tr>
+              <tr><th scope="row">When can an observer compute the output?</th><td>From a valid proof. Before disclosure, the value is pseudorandom under the VRF assumptions.</td><td>After T sequential steps under the construction’s assumptions. The toy output can be computed early.</td></tr>
               <tr><th scope="row">Sequential computation?</th><td>No</td><td>Yes — for the construction, over a modulus of unknown order. <strong>Not for this toy instance</strong>, whose N has public factors, so the chain is skippable.</td></tr>
-              <tr><th scope="row">Resists last-reveal alone?</th><td>Partially</td><td>Helps by delaying prediction</td></tr>
+              <tr><th scope="row">Prevents withholding?</th><td>No</td><td>No. A sufficient delay can limit early prediction.</td></tr>
               <tr><th scope="row">Post-quantum secure?</th><td>No</td><td>No</td></tr>
             </tbody>
           </table>
           <p class="tiny-note">
-            The VDF column describes the <em>construction</em>. Every property that depends on the
-            delay — sequentiality, unpredictability before T steps, resistance to a last revealer —
-            requires a modulus whose order nobody knows. The instance on this page does not have one,
-            so for it those cells read “no”. The fidelity note below says exactly why.
+            For this Wesolowski construction, early-prediction resistance depends on a suitable group,
+            the sequentiality assumption, and a delay longer than the reveal window. The toy’s
+            group order is public. Its proof still checks the computed result.
           </p>
         </div>
         <article class="post-quantum-note fidelity-note">
@@ -765,16 +764,17 @@ The delay turns strategic choice into blind choice.</pre>
           <p>
             <strong>The VRF is the real standard.</strong> It implements ECVRF-P256-SHA256-TAI
             byte-for-byte per RFC 9381 — try-and-increment hash-to-curve, an RFC 6979 deterministic
-            nonce, the s = k + c·x response, and SEC1 compressed points. A known-answer test runs at
-            build time against the standard’s official Appendix B.1 vector, so the β and π produced
-            here would be accepted by any conforming verifier.
+            nonce, the s = k + c·x response, and SEC1 compressed points. CI checks the computed β
+            and encoded π against <a href="https://www.rfc-editor.org/rfc/rfc9381.html#appendix-B.1">Appendix B.1,
+            Example 10</a>, and checks the example with this lab’s verifier. The proof JSON is a
+            teaching display of Γ, c and s. RFC 9381 §5.1 encodes π as those three fields concatenated
+            as bytes.
           </p>
           <p>
             <strong>The VDF is an honest toy, and the delay is the part that is fake.</strong> The
             Wesolowski construction itself is genuine — the squarings, the Fiat–Shamir prime, and the
             proof check are all real. But a VDF's whole guarantee is that producing the output takes
-            <em>T sequential steps that cannot be parallelised or short-cut</em>, and that rests
-            entirely on nobody knowing how N factors. Here <code>N = p · n</code>, where
+            <em>T sequential steps that cannot be parallelised or short-cut</em>, under its sequentiality assumption with a suitable group of unknown order. Here <code>N = p · n</code>, where
             <code>p</code> is the NIST P-256 field prime and <code>n</code> is the P-256 curve order —
             two of the most widely published constants in cryptography, printed in FIPS 186-4 and
             reused from this very page's VRF exhibit.

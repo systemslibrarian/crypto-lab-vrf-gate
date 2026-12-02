@@ -9,8 +9,8 @@ import { compressPoint, P256_G, P256_N, scalarMultiply } from '../src/utils/p256
 /**
  * RFC 9381 Appendix B.1, ECVRF-P256-SHA256-TAI, Example 10 (alpha = "sample").
  * If any domain octet, the SEC1 point encoding, the RFC 6979 nonce, or the s = k + c*x
- * response is wrong, these byte strings will not reproduce — so this is the proof that
- * the implementation is genuinely interoperable, not merely "RFC-shaped".
+ * response is wrong for this case, the byte strings will differ. This checks the
+ * encoding and verifier invocation for the named example.
  */
 const VECTOR = {
   sk: 'c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721',

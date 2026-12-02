@@ -910,7 +910,12 @@ test('the page never sells the toy VDF as providing a delay', async ({ page, err
   await expect(page.locator('.warning-banner')).toContainText(
     'TOY VDF — THE DELAY IS ZERO, NOT MERELY SHORT',
   );
+  await expect(page.locator('.cl-hero-desc')).toContainText('public factors leave both outcomes');
+  await expect(page.getByRole('row', { name: /Prevents withholding/ })).toContainText('No. A sufficient delay');
+  await expect(page.locator('.primer-card').first()).toContainText('public key, α and π');
   const fidelity = await text(page, '.fidelity-note');
+  expect(fidelity).toContain('Example 10');
+  expect(fidelity).toMatch(/proof JSON is a\s+teaching display/);
   expect(fidelity).toContain('λ(N) = lcm(p − 1, n − 1)');
   expect(fidelity).toContain('single');
   expect(fidelity).toContain('Never reuse these parameters for anything real');
