@@ -753,7 +753,7 @@ predictable within the reveal window.</pre>
               <tr><th scope="row">Post-quantum secure?</th><td>No</td><td>No</td></tr>
             </tbody>
           </table>
-          <p>Quantum computers already exist. The last row concerns a much larger, fault-tolerant machine that could undermine the public-key assumptions behind these proofs.</p>
+          <p>Quantum computers already exist. Fault tolerance controls errors. The last row assumes Q-Day for these proofs, when a machine also has the scale and speed to compromise their public-key assumptions in practice.</p>
           <p class="tiny-note">
             For this Wesolowski construction, early-prediction resistance depends on a suitable group,
             the sequentiality assumption, and a delay longer than the reveal window. The toy’s
