@@ -1,0 +1,18 @@
+[
+  {
+    "doi": "10.17487/RFC9381",
+    "citation": "S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023.",
+    "catalogId": "CL18997",
+    "checkedUtc": "2026-12-21",
+    "label": "VRF specification",
+    "note": "The defining ECVRF function and encoding reference for the VRF component."
+  },
+  {
+    "label": "Deterministic nonce generation",
+    "citation": "T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013.",
+    "doi": "10.17487/RFC6979",
+    "catalogId": "CL21398",
+    "checkedUtc": "2026-12-21",
+    "note": "The nonce-generation specification used by the ECVRF implementation."
+  }
+]

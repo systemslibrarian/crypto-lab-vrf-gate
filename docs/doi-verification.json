@@ -1,0 +1,42 @@
+{
+  "checkedUtc": "2026-12-21T13:44:50.254820+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC9381",
+      "crossrefDoi": "10.17487/rfc9381",
+      "title": "Verifiable Random Functions (VRFs)",
+      "authors": [
+        "S. Goldberg",
+        "L. Reyzin",
+        "D. Papadopoulos",
+        "J. Včelák"
+      ],
+      "editors": [],
+      "year": 2023,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc9381",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC9381",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc9381.txt",
+      "catalogId": "CL18997",
+      "catalogRowAtCheck": 44030,
+      "citation": "S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023.",
+      "publicationKind": "IRTF Informational RFC; not an Internet Standard."
+    },
+    {
+      "catalogId": "CL21398",
+      "catalogRowAtCheck": 46198,
+      "doi": "10.17487/RFC6979",
+      "crossrefDoi": "10.17487/rfc6979",
+      "title": "Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA)",
+      "authors": [
+        "T. Pornin"
+      ],
+      "year": 2013,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc6979",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC6979"
+    }
+  ]
+}
