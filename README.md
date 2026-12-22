@@ -73,6 +73,8 @@ npm run test:browser # Playwright: 31 claims tests + 2 axe scans
 
 - **VRF specification.** S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. [doi:10.17487/RFC9381](https://doi.org/10.17487/RFC9381). The defining ECVRF function and encoding reference for the VRF component.
 - **Deterministic nonce generation.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The nonce-generation specification used by the ECVRF implementation.
+- **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.
+- **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381.
 
 <!-- END GENERATED FURTHER READING -->
 

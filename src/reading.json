@@ -14,5 +14,21 @@
     "catalogId": "CL21398",
     "checkedUtc": "2026-12-21",
     "note": "The nonce-generation specification used by the ECVRF implementation."
+  },
+  {
+    "label": "P-256 domain parameters",
+    "citation": "Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023.",
+    "doi": "10.6028/NIST.SP.800-186",
+    "catalogId": "CL18993",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF."
+  },
+  {
+    "label": "SHA-256 function specification",
+    "citation": "National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015.",
+    "doi": "10.6028/NIST.FIPS.180-4",
+    "catalogId": "CL18621",
+    "checkedUtc": "2026-12-22",
+    "note": "Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381."
   }
 ]
