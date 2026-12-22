@@ -1,0 +1,98 @@
+{
+  "source": "RFC 9381 Appendix B.1 Examples 10-12 (published ECVRF-P256-SHA256-TAI vectors); a fixed four-validator round on the epoch seed 'epoch-42' with secret keys SHA-256('vrf-gate fixture 0 V<i>') mod (q - 1) + 1; the page's toy modulus p * n; two 256-bit primes from `openssl prime -generate -bits 256` for the unknown-order modulus.",
+  "computed_with": "Python hashlib and python-ecdsa 0.19 point arithmetic and RFC 6979 nonces, in a separate script that first reproduces the three RFC 9381 vectors; VDF outputs by the Chinese remainder theorem (2^T reduced mod p - 1 and mod q - 1 separately), checked against plain squaring for T = 2^10.",
+  "epoch_seed": "epoch-42",
+  "delay": 1099511627776,
+  "rfc9381": [
+    {
+      "name": "RFC 9381 Appendix B.1 Example 10",
+      "sk": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "alpha_hex": "73616d706c65",
+      "pk": "0360fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6",
+      "pi": "035b5c726e8c0e2c488a107c600578ee75cb702343c153cb1eb8dec77f4b5071b4a53f0a46f018bc2c56e58d383f2305e0975972c26feea0eb122fe7893c15af376b33edf7de17c6ea056d4d82de6bc02f",
+      "beta": "a3ad7b0ef73d8fc6655053ea22f9bede8c743f08bbed3d38821f0e16474b505e"
+    },
+    {
+      "name": "RFC 9381 Appendix B.1 Example 11",
+      "sk": "c9afa9d845ba75166b5c215767b1d6934e50c3db36e89b127b8a622b120f6721",
+      "alpha_hex": "74657374",
+      "pk": "0360fed4ba255a9d31c961eb74c6356d68c049b8923b61fa6ce669622e60f29fb6",
+      "pi": "034dac60aba508ba0c01aa9be80377ebd7562c4a52d74722e0abae7dc3080ddb56c19e067b15a8a8174905b13617804534214f935b94c2287f797e393eb0816969d864f37625b443f30f1a5a33f2b3c854",
+      "beta": "a284f94ceec2ff4b3794629da7cbafa49121972671b466cab4ce170aa365f26d"
+    },
+    {
+      "name": "RFC 9381 Appendix B.1 Example 12",
+      "sk": "2ca1411a41b17b24cc8c3b089cfd033f1920202a6c0de8abb97df1498d50d2c8",
+      "alpha_hex": "4578616d706c65207573696e67204543445341206b65792066726f6d20417070656e646978204c2e342e32206f6620414e53492e58392d36322d32303035",
+      "pk": "03596375e6ce57e0f20294fc46bdfcfd19a39f8161b58695b3ec5b3d16427c274d",
+      "pi": "03d03398bf53aa23831d7d1b2937e005fb0062cbefa06796579f2a1fc7e7b8c667d091c00b0f5c3619d10ecea44363b5a599cadc5b2957e223fec62e81f7b4825fc799a771a3d7334b9186bdbee87316b1",
+      "beta": "90871e06da5caa39a3c61578ebb844de8635e27ac0b13e829997d0d95dd98c19"
+    }
+  ],
+  "validators": [
+    {
+      "id": "V1",
+      "sk": "3fab96eaf843bdb916f133723d8cd7faed9014017bad48d654c1a8a7233c43af",
+      "pk": "03c86f7679031e041be5b99b47593fc1e1b57a42aa3444fccad92279ec0d5ce3e8",
+      "beta": "946a6fe3b9638d1d03a9e81e2f7ab52c67861e55385b059541962001ce89ce28",
+      "pi": "03faa8147e3bf97310b15bbdf927d54635cb37d89f71cf1e7276030985eb219ce4e92a46b380f5812c2b6e75317f2573f0a7e05add186ee2a0391e9c8941f6100649bc73717dd97af2dfd42cb3a04509d0"
+    },
+    {
+      "id": "V2",
+      "sk": "bd04cf5405437435f8e15fb36a554dcaee7191b8f477b57715269579b2651f77",
+      "pk": "036201fd2363c246b0109fb57c5c3627dd6498342993a6ae9b3a77129052532913",
+      "beta": "42f2e57ccd6bb2b5a0a1decf6f08f1e6dcc31096a781567c3cc5e967728a392c",
+      "pi": "020511f0e7cd2f35851cbcefd1759f9f69672185b5f68ca0bfdba94b8aabf518d3ae38bf409ebd8810751467c5b31382f6954529f8793782bdd3751c929c954cf40cf7b01570207a8a2ccecb81123b969e"
+    },
+    {
+      "id": "V3",
+      "sk": "f3a2cc09ec6d5415876ca7191d7851ea59fccaf70ba045deda19949be4dc2dd6",
+      "pk": "029804d13fbee7b7e8274d9ce9fb2f24420b34707ad672aeba22ed6a2bc1f4fb28",
+      "beta": "4e7efa8ad089e8cbca6aaea5d9267c2d60d30607eb1d70f7cb5cd9bad053c004",
+      "pi": "03559e04e740a230a71901b193ceea2cc4ab0800a10f5363556ff9947606f2f6f69905767ba524fce6ced5b6b2d8a50b978fc85937cedc40948067d1cbf8423c421ac4f437b0af6552d9e2aec138c32a78"
+    },
+    {
+      "id": "V4",
+      "sk": "de8cc83d48e92123f9b7df52f39ae20be38471c4080e8b466b8d0ec79a03dc20",
+      "pk": "03a33c39fd0f95d1db33d82bc04100e5e9a4ab03562330bbc19126ea8ea2e36fac",
+      "beta": "c7eefd0bb969b26eaa0eb6766450151ee0f3a4b6fbc7948adf1141993de7cc1b",
+      "pi": "03d1009a9852bc6ec70da90524c759a21f72956c05db62c39ba1f429fb6b830afca764eabd86b43ca7f756e2ee0a221d707b57988d2fac039527e1e6321897679b5c396c1cfb47eef2c0427bd6c7519d3a"
+    }
+  ],
+  "toy": {
+    "p": "ffffffff00000001000000000000000000000000ffffffffffffffffffffffff",
+    "n": "ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551",
+    "modulus": "fffffffe00000002fffffffe00000000bce6faaeea30a3d6098926ecafc0f911f756a572b94a1ffda7179e84f3b9cac33f7c2aa358e8617b0c46353d039cdaaf",
+    "reveal": {
+      "mix": "5f088d1e1de8650dc36c2e02fd042df93b65ac728f00b794691e514551b7fb1b",
+      "g": "5b16e8807b82c8dd0c5191162e21f70bfae7fd38cd08c597d53fac4d8d25cc9f",
+      "y": "358412b6acbe6e4ea9031e0b97a72a681fa887e132b57e5634394293c4a47f82303120a19e4f2b8e299f36059478d32e531082ca383e797986438cd21be6ab44",
+      "beacon": "d6536ece389b9456980804545a7784cc3c885274b404ce4548826522ce46a8f3"
+    },
+    "withhold": {
+      "mix": "98e67015a481d76369629874995438e7db9608c474c7231eb60f10dc6c503700",
+      "g": "7fa51626a8d5ff6a0885c2c4f92383374552b56b93942212cd2c7bfade5044be",
+      "y": "dd7442bd6d73bafea91458dd6cecc8af16eee922949da59e894e5c077bd0f67b14e1fe5502ef3724f6628e50b6750e86dbd7323749d971fcfda6feeb58907689",
+      "beacon": "7917f6ee435d412e58f338974af37491eb90393e37e16b01a1bb09f5a2e0f589"
+    },
+    "lower": "withhold"
+  },
+  "unknown_order": {
+    "P": "d552fc757782e3021d0d3744833bdb351a828da62c6eae78d28219cdb28415e1",
+    "Q": "c3a72fbee78883c59452faddd9868820bcd4e7c92b6b0ba78c363ab4bd082725",
+    "modulus": "a30987397b8a3d1ea637fe205cfffc80268f4d93d9964ad5c88b910d80aa98e0a91ff617c3e841c41c62f9cdd6daf2c6fa1f2ba76d40d454053f8568b8747085",
+    "reveal": {
+      "mix": "5f088d1e1de8650dc36c2e02fd042df93b65ac728f00b794691e514551b7fb1b",
+      "g": "5b16e8807b82c8dd0c5191162e21f70bfae7fd38cd08c597d53fac4d8d25cc9f",
+      "y": "26973b73afee3631194e7ee140432f21a24c0b36fb6be04a1314a40c314014c2ceb295b13a502077dc2a6c2601557731dba8f67b5a80d73e88f53f7d12fc2d45",
+      "beacon": "12915616e7c7973af16e261fe22b7ce5b84994af1ef88a53bb0b6b8a6d1b1704"
+    },
+    "withhold": {
+      "mix": "98e67015a481d76369629874995438e7db9608c474c7231eb60f10dc6c503700",
+      "g": "7fa51626a8d5ff6a0885c2c4f92383374552b56b93942212cd2c7bfade5044be",
+      "y": "7c74a3a85f0f88b46aacd5148bea77e9ed160819a4b3a6a4609045b8a531e06584eedd5d9126d6b08d182a34662b7d7448b0cdd657de3d5b68fef2143cfa51c2",
+      "beacon": "0142e7bdd1676d51a5c410b549d0bc751bf6dcc0a9364f45fd8a7df889c7d935"
+    },
+    "lower": "withhold"
+  }
+}

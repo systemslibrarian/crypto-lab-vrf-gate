@@ -36,6 +36,7 @@ import {
   type VDFParams,
   type VDFResult,
 } from './vdf.js';
+import { openChallenge } from './student-challenge.js';
 
 interface AppState {
   vrf: {
@@ -295,6 +296,7 @@ function renderApp(): void {
         </aside>
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">🌙</button>
       </header>
+      <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
 
       <section class="section-card primer" id="primer">
         <div class="section-heading compact">
@@ -1748,6 +1750,14 @@ async function boot(): Promise<void> {
   }
 }
 
-void boot().catch((error: unknown) => {
-  app.innerHTML = `<main class="page-shell"><section class="section-card"><h1>Initialization failed</h1><p>${(error as Error).message}</p></section></main>`;
-});
+const challengeSection = document.querySelector<HTMLElement>('#challenge');
+
+void boot()
+  .catch((error: unknown) => {
+    app.innerHTML = `<main class="page-shell"><section class="section-card"><h1>Initialization failed</h1><p>${(error as Error).message}</p></section></main>`;
+  })
+  // The Challenge mounts after the exhibits have their final height, so that a link to it
+  // (#challenge, #share=, and the two older names) scrolls to the right place.
+  .finally(() => {
+    if (challengeSection) openChallenge(challengeSection);
+  });

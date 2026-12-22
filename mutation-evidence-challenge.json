@@ -1,0 +1,274 @@
+{
+  "recordedAt": "2026-12-22T19:53:46.563Z",
+  "testFile": "src/challenge/beacon-bias.test.ts",
+  "sourceSha256": "285d5e3b6d86f4dbe0de6f0904ad169fc5d985dab336b1e421723792685325df",
+  "baselineArtifactSha256": "f1a945f7d81f4803060a370341334a3cb7c7d7eeb68ff4c46bd2d906fe990f78",
+  "restoredArtifactSha256": "f1a945f7d81f4803060a370341334a3cb7c7d7eeb68ff4c46bd2d906fe990f78",
+  "mutations": [
+    {
+      "name": "a reveal needs no valid proof",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "92c1b922e81833bd6d691bd4cb73501334ccc7cc45d4abd686ff1c08a85230e7",
+      "failedTest": "a changed proof, another validator's proof, or s at least q is refused"
+    },
+    {
+      "name": "a reveal need not match the commitment",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e0eb08968333b53170f5ad341f75f52b5c0a87d2124ab1fb9b3d4bfccad13636",
+      "failedTest": "a valid proof that does not match your commitment is refused"
+    },
+    {
+      "name": "a refused reveal still enters the mix",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "1529b6cd6b850ae40eb30bb5c348c6a3bef0fff2496aec83ebf0f9e5f2de8514",
+      "failedTest": "a changed proof, another validator's proof, or s at least q is refused"
+    },
+    {
+      "name": "the proof is checked against the wrong public key",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "8dcbe4ad937ba26e3ecb0ff2bf4c3a67de32d22e53e3ac7c726ddd45097dfc2a",
+      "failedTest": "your own proof is accepted, and loses here because it gives the higher beacon"
+    },
+    {
+      "name": "the commitment is compared with itself",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "0cb55faeb215e6b2bb45170508e26b9365b45eaf14a7dda72d1a0664bd222eff",
+      "failedTest": "a valid proof that does not match your commitment is refused"
+    },
+    {
+      "name": "the lower beacon is dropped from the win",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "53859801739e6fbaf777f8aca5aae3db1a01a71f8a73c0fd6a3e6434d266cef5",
+      "failedTest": "your own proof is accepted, and loses here because it gives the higher beacon"
+    },
+    {
+      "name": "revealing always counts as the lower choice",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "3ad52210b020e58b938b3e0e9663ec601a309842c32362336ae067c29b63cca3",
+      "failedTest": "withholding is accepted, and wins exactly when the beacon without you is the lower one"
+    },
+    {
+      "name": "the beacon is compared with the wrong branch",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "b7e3b812383f2cf64549a62900bc51a6ee9afd38e0d5f1639ef5a2d697e1af77",
+      "failedTest": "withholding is accepted, and wins exactly when the beacon without you is the lower one"
+    },
+    {
+      "name": "higher counts as lower",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e7ab34565dff82f48c305c64ab8088394ea23929be0508a213453c5f02d24021",
+      "failedTest": "compares beacons as big-endian numbers"
+    },
+    {
+      "name": "only the first byte is compared",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "b86110e5a64b3da433b137781fc7ae62f7e280d5f6d838bb77e0fe9e9b04a40d",
+      "failedTest": "compares beacons as big-endian numbers"
+    },
+    {
+      "name": "a withheld round still mixes your beta",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "ca578ebb6d61e25fc41a7e5c6ebce7f95d54e8303a8b70d72195f697f1d3d996",
+      "failedTest": "withholding is accepted, and wins exactly when the beacon without you is the lower one"
+    },
+    {
+      "name": "withholding drops the wrong validator",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e09d00d3e7f12cc01c698638689adec79be68e983bb571bbae3a730b48619bf1",
+      "failedTest": "last-revealer: both beacons and the lower one equal the fixture's CRT values"
+    },
+    {
+      "name": "the toy VDF runs with a shorter delay",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "8d443f11f56c82ffab1ca812f566b2621d2a9c5474b50433dd5454de85cefc8f",
+      "failedTest": "last-revealer: both beacons and the lower one equal the fixture's CRT values"
+    },
+    {
+      "name": "the secret VDF uses the wrong exponent",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "4bba51630974305c7799834a5cbb303eccc2a637c76089da9e461d6e1865baae",
+      "failedTest": "unknown-order: both beacons and the lower one equal the fixture's CRT values"
+    },
+    {
+      "name": "y is hashed as 64 fixed bytes",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "bc1cd1b60d6874c79644eb4689cfcff925266e828dd94a0189dc9ec5d8a1ea64",
+      "failedTest": "hashes y in its shortest big-endian form, as the lab's beacon does"
+    },
+    {
+      "name": "the first exercise uses another modulus",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "4d83f3fc77f100ccb0dc48929517f326f0207c209baaa91d75bbd8ab4b6d49b2",
+      "failedTest": "uses the page's own toy modulus in the first exercise and the secret primes in the second"
+    },
+    {
+      "name": "the toy shortcut failure is hidden",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "5114ea725eeb70726b5383a0ec3c16a3b48b7d6e1255e91850308152bdbc8965",
+      "failedTest": "a VDF input that shares a factor with N stops the game instead of judging it"
+    },
+    {
+      "name": "a shared factor with the secret modulus is ignored",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "f9e1ed1055b56997009b27e67bca0b04116d13022443b046a058e494f5494776",
+      "failedTest": "a VDF input that shares a factor with N stops the game instead of judging it"
+    },
+    {
+      "name": "every game has the same four keys",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "48752ad05560bdb48ce7e73b3b66fc534a1829a769ac9b7509b90141b1b5fe6c",
+      "failedTest": "every game makes new keys; the first exercise keeps the toy N, the second draws a new 512-bit N"
+    },
+    {
+      "name": "the second exercise always has the same small modulus",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "ebea28f74b52de7de509f2bc668cd56dc9f5ad070b97c180acba924fc77456e2",
+      "failedTest": "every game makes new keys; the first exercise keeps the toy N, the second draws a new 512-bit N"
+    },
+    {
+      "name": "the top bits of a prime are not set",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e9cb76b7b003ad9bb6863be55ba7d8c01a7eb5967055913bb2488b3e220a3fb3",
+      "failedTest": "draws primes of 256 bits with the top two bits set, and two different ones"
+    },
+    {
+      "name": "a prime is not tested for primality",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "031c17f6f69de9bb114ebec84b8239eb53a026973fa6af5aa1613be7f6ddbb84",
+      "failedTest": "draws primes of 256 bits with the top two bits set, and two different ones"
+    },
+    {
+      "name": "a prime is drawn from no randomness",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "384c4f462985b00bb22744be1ce38e8eb51a8c4e58c93fd6e9a90790f4616bfc",
+      "failedTest": "draws primes of 256 bits with the top two bits set, and two different ones"
+    },
+    {
+      "name": "your own beta is among the revealed ones",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "304670ceb0fe982a6b3bab2785a892a43d9d82caf59c1cbc007f065c3c213f11",
+      "failedTest": "discloses the three earlier betas, your beta and proof, N and T, and nothing secret"
+    },
+    {
+      "name": "my_beta is another validator’s beta",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e24d2cf02dd6c46c4515a2bcf0950a3ca5f4b62e1646c75ba72d46fda089cc83",
+      "failedTest": "discloses the three earlier betas, your beta and proof, N and T, and nothing secret"
+    },
+    {
+      "name": "the proof parts are in the wrong order",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "c5bbe932fa4e3546d2c5ddf6e13b29d93f80ef7d98a0b29624834dd351741a31",
+      "failedTest": "discloses the three earlier betas, your beta and proof, N and T, and nothing secret"
+    },
+    {
+      "name": "the disclosed delay differs from the real one",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e47c7706539533ec687bd9058b400302cd29caac9f57a9bb7261e308cbefac13",
+      "failedTest": "discloses the three earlier betas, your beta and proof, N and T, and nothing secret"
+    },
+    {
+      "name": "the modulus is sent in 65 bytes",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "1565277a99ac403f39ef02ddcfd5862fd5212d436a671d287bbd86ca25cf0469",
+      "failedTest": "pins the round, the delay, the proof length and the info limit"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "0d1d75cb120eace254e6a0b2d9a41fc2b8bf08f7cf3f739ee489848f6dfe8817",
+      "failedTest": "pins the round, the delay, the proof length and the info limit"
+    },
+    {
+      "name": "a proof of another length",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "9d9fe853e503474e4b62e118d71ae2e2b5099050ec48bae95edf192dc80a4b11",
+      "failedTest": "pins the round, the delay, the proof length and the info limit"
+    },
+    {
+      "name": "five validators",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "96ea623a36b3e311ba67492812ed8fa45766178647571667dc183f3ef0926c31",
+      "failedTest": "pins the round, the delay, the proof length and the info limit"
+    },
+    {
+      "name": "another epoch seed",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "9592596e4a88ae55cdaca59eb60225ea17bcdc17b761bc5cff82d39b6090bfe6",
+      "failedTest": "reproduces the fixed round: public keys, proofs and betas"
+    },
+    {
+      "name": "another delay",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "e8cd5d9ab7d04488ce8e1f839ee6179e0b1ae01e58adff8114cca50ffa673544",
+      "failedTest": "pins the round, the delay, the proof length and the info limit"
+    },
+    {
+      "name": "a list of numbers counts as bytes",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "027b9fab10a05a68f6d805b88396130cf3bad1fcf6f6a0074a3214ac98e3ff4f",
+      "failedTest": "accepts only bytes of length 0 or 81"
+    },
+    {
+      "name": "any length is accepted",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "d8634c6dff899c1abdac073d41c44b705cd1a6de9bc61c945b0b55eafcff85ac",
+      "failedTest": "accepts only bytes of length 0 or 81"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "0efec0064db5ae020013c44aa13ab5adca339d504e62f141f0a7729cdd85f3f5",
+      "failedTest": "refuses an argument to info() and a ninth call"
+    },
+    {
+      "name": "info() accepts any list",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "95a87a25f974795adc67fc6574eb9c27b8b29d49436d04f2cca6326e740f0a8b",
+      "failedTest": "refuses an argument to info() and a ninth call"
+    },
+    {
+      "name": "info() allows one more call than the page says",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "3461debec7e17d538be20cc61a95dc78ef2fea1f77fe9763c738f93f1cf74548",
+      "failedTest": "refuses an argument to info() and a ninth call"
+    },
+    {
+      "name": "info() draws on a budget of zero",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "5eb3503c0b408b9ece5bc0360879f963cebbf52bb74ac4d793a09cc69689b894",
+      "failedTest": "refuses an argument to info() and a ninth call"
+    },
+    {
+      "name": "the withholding win is named as a reveal",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "a6cc6300a2abc5b93c927222ef0f1b07d6f9966fc51ca5359012305107dc12a5",
+      "failedTest": "names a win by withholding and a win by revealing"
+    },
+    {
+      "name": "the higher beacon is named as a refusal",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "a250827c44527915feddc3d45f5e298736d8529d3d18b5367a97a966d88d00f7",
+      "failedTest": "names a refused proof, a commitment that does not match, and the higher beacon"
+    },
+    {
+      "name": "the refusal names no epoch seed",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "d0c0ada4b4c81b3dc50a951a3f01a69e44d177ca691ee67451dfcbef851493e7",
+      "failedTest": "names a refused proof, a commitment that does not match, and the higher beacon"
+    },
+    {
+      "name": "the record always says chose lower",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "024b770dd69cb98f33234fb2246862f63578b3e2ebf6fbbdf19ceb8b725da90b",
+      "failedTest": "records the choice, both checks, both beacons and the lower choice"
+    },
+    {
+      "name": "the record swaps the two beacons",
+      "file": "src/challenge/beacon-bias.ts",
+      "artifactSha256": "7cc8e741efb65a86cbd4b378c723bdc5d3d47d2014fed6804479a566c1a57a63",
+      "failedTest": "records the choice, both checks, both beacons and the lower choice"
+    }
+  ],
+  "allKilled": true
+}

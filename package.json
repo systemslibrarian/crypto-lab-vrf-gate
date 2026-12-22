@@ -4,6 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "test": "npm run test:python && npm run test:unit --",
+    "test:unit": "npm run check && npm run test:publish-request && vitest run src/challenge",
+    "test:python": "python3 -B -m unittest discover -s python/tests",
+    "test:challenge-mutations": "node scripts/check-challenge-mutations.mjs",
     "dev": "vite",
     "build": "npm run reading:check && npm run test:publish-request && tsc --noEmit && vite build",
     "deploy": "gh workflow run deploy.yml --repo systemslibrarian/crypto-lab-vrf-gate --ref main",
@@ -23,8 +27,10 @@
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
     "@types/node": "^26.6.12",
+    "crypto-lab-hidden-bit": "github:systemslibrarian/crypto-lab-hidden-bit#b70969fc88ded0ca8c983a9d1874f720072fbbd8",
     "playwright": "^1.61.1",
     "typescript": "^7.0.2",
-    "vite": "^8.4.2"
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }

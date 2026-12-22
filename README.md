@@ -6,6 +6,8 @@ This demo combines ECVRF-P256-SHA256 and a Wesolowski VDF over an RSA-style grou
 
 The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-increment hash-to-curve, an RFC 6979 deterministic nonce, the `s = k + c·x` response, and SEC1 compressed points. A known-answer test (`npm run check:rfc9381`) checks H, k, U, V, encoded π and β for [RFC 9381 Appendix B.1, Example 10](https://www.rfc-editor.org/rfc/rfc9381.html#appendix-B.1), then verifies the case with the lab verifier. RFC 9381 §5.3 takes the public key, input and proof and returns β on success. The proof JSON shows the component fields for teaching. The RFC proof is their concatenated byte encoding (§5.1). The VDF is an intentionally broken "toy" Wesolowski construction, and the page says so where you run it. The construction is genuine, but its modulus is `N = p · n` — the NIST P-256 field prime times the P-256 curve order, both public constants. Wesolowski’s construction requires a suitable group of unknown order and a sequentiality assumption; here everybody does, so anyone can reduce the exponent mod `λ(N) = lcm(p − 1, n − 1)` and reproduce the output with a single modular exponentiation, for any T. The delay is not short, it is zero. This VDF construction needs a suitable group of unknown order — an RSA modulus from a ceremony where no participant learns the factors, or a class group. Each exhibit has a layered **"See the math"** panel that exposes these intermediate values live.
 
+At the end of the page a **Python Challenge** puts you in the last validator's seat: your program decides whether to reveal or withhold its VRF value, and the page measures how often it gets the beacon it wants, first with the toy VDF and then with a VDF modulus whose factors nobody knows.
+
 ## When to Use It
 
 - Use it to teach validator selection or randomness beacons in proof-of-stake systems. The VRF produces a verifiable contribution. The toy VDF illustrates sequential evaluation, but its public factors let participants compute the outcome early.
@@ -19,6 +21,48 @@ The VRF is **byte-exact RFC 9381** (ciphersuite ECVRF-P256-SHA256-TAI): try-and-
 **[systemslibrarian.github.io/crypto-lab-vrf-gate](https://systemslibrarian.github.io/crypto-lab-vrf-gate/)**
 
 The VRF comparison accepts any text, including the empty string. Its byte count describes the two outputs you computed. One comparison cannot establish pseudorandomness. In the browser you can generate and verify VRF outputs, run the VDF with a live delay progress bar, and simulate a RANDAO-style beacon round with optional malicious withholding. The demo exposes the VRF input field, the VDF delay slider, the validator-count slider, and the malicious-validator toggle so the user can change parameters and observe the proof flow directly. There is no encrypt/decrypt path in this demo because the code is about verifiable randomness and delay, not confidentiality.
+
+## Challenge: Bias the Beacon as the Last Revealer
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-vrf-gate/#challenge) lets
+students write and run Python in the page. It has two exercises at advanced level, with the same
+rules and different VDF moduli.
+
+Every game runs one round of the beacon from Exhibit 4 with the lab's own code: four new VRF key
+pairs, VRF outputs on the epoch seed `"epoch-42"`, commitments `SHA-256(β)`, the RANDAO mix (the XOR
+of every revealed β), `g = SHA-256(mix) mod (N − 3) + 2`, the VDF output `y = g^(2^T) mod N` with
+`T = 2^40`, and the beacon `SHA-256(y)` (Exhibit 4's final randomness). V1, V2 and V3 have revealed. The student's program is V4.
+
+| Exercise | VDF modulus N | What the program receives | What it must return |
+| --- | --- | --- | --- |
+| Bias the toy beacon as the last revealer | the page's toy modulus `p · n` (public factors) | `oracle.info()`: the three revealed β, its own β and 81-byte proof, N (64 bytes) and T | `def build_input(oracle) -> bytes`: its proof to reveal, or `b""` to withhold |
+| Try again with a VDF of unknown order | a new 512-bit product of two secret 256-bit primes in every game | the same | the same |
+
+A game is won only when both of these are true:
+
+1. The beacon accepts what was published: nothing, or the student's own proof, which must pass the
+   lab's `vrfVerify` and match the commitment.
+2. The beacon is the lower of the two values that the two choices give (32 bytes compared as one
+   big-endian number).
+
+An honest validator always reveals and wins half of the games, so 50% is the baseline. The page
+counts wins over 10 to 20 fresh games and shows the success rate with a 95% Wilson interval. With
+the toy modulus the worked solution computes both beacons with the λ shortcut and wins every game;
+the starter (always reveal) and a program that compares the two RANDAO mixes instead of the two
+beacons win about half. With the secret modulus every program, the worked solution of the first
+exercise included, wins about half: without the factors there is no λ(N), and 2^40 squarings do not
+fit in the 4-second window. The game itself never does the squarings: it computes y with λ(N), using
+the lab's `skipVdfDelay` for the toy modulus and the secret primes for the other one. An exception,
+a wrong return type, a wrong length or a timeout stops the run as an error and is never counted as a
+win. The result is about this lab's toy beacon and nothing else.
+
+The rules of the game are in `src/challenge/beacon-bias.ts`. Python runs in the browser with
+Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `vrf-gate-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else; its VRF code is checked against the three
+RFC 9381 Appendix B.1 vectors. Its source is in [`python/`](python/), with its own
+[README](python/README.md).
 
 ## What Can Go Wrong
 
@@ -49,17 +93,25 @@ npm run dev
 - [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — what happens when a random number generator is backdoored or biased.
 - [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — the commitment schemes behind commit-reveal randomness beacons.
 
-## Verification
+## Build & Verify
 
 ```bash
 npm run check        # phase logic checks + RFC 9381 known-answer test
 npm run e2e          # headless Chromium: drives the real UI + axe accessibility scan
-npm run test:browser # Playwright: 31 claims tests + 2 axe scans
+npm run build        # reading-list check, publish-request test, type check, production build
+npm run test:browser # Playwright: 36 claims tests, 2 axe scans and 14 Challenge tests
+npm test             # the kit's 14 Python tests, then npm run check, the publish-request test
+                     # and the 26 Vitest tests of the Challenge game
+npm run test:challenge-mutations  # 44 deliberate mistakes in the game, each caught by a named test
 ```
+
+Vitest was added for the Challenge only: `npm run test:unit` runs the lab's existing checks first and
+then `vitest run src/challenge`. The kit's tests also run alone with
+`python3 -m unittest discover -s python/tests`.
 
 `npm run check` proves the VRF reproduces the RFC 9381 Appendix B.1 vector, and covers the two rejections the UI has no button for — a proof checked against a different public key, and a modified VDF output. `npm run e2e` builds the app, boots it in headless Chromium, exercises VRF compute/verify/tamper and VDF evaluate/verify, asserts no console errors and no horizontal overflow at a 360px viewport, and runs an [axe-core](https://github.com/dequelabs/axe-core) accessibility scan (WCAG 2.0/2.1 A + AA) — currently zero violations.
 
-`npm run test:browser` runs the claims suite in `e2e/claims.spec.ts` alongside those axe scans. It asserts no fixed cryptographic values: every expectation is one page-computed value checked against another — the "See the math" panel against the proof JSON, the five uniqueness runs against β, the reported β-byte distance against two β the page printed, the λ shortcut's y against the squaring chain's y, the verification cost ratio against the two timings it quotes, and the beacon's verified-proof count against its validator count. It also drives each failure path (tampered β, wrong α, tampered π, unparseable proof, verifying before evaluating, non-hex x) and asserts that no verdict survives an edit to the input that produced it. All three commands run in CI before every deploy.
+`npm run test:browser` runs the claims suite in `e2e/claims.spec.ts` alongside those axe scans. It asserts no fixed cryptographic values: every expectation is one page-computed value checked against another — the "See the math" panel against the proof JSON, the five uniqueness runs against β, the reported β-byte distance against two β the page printed, the λ shortcut's y against the squaring chain's y, the verification cost ratio against the two timings it quotes, and the beacon's verified-proof count against its validator count. It also drives each failure path (tampered β, wrong α, tampered π, unparseable proof, verifying before evaluating, non-hex x) and asserts that no verdict survives an edit to the input that produced it. The same command runs `e2e/challenge.spec.ts`, which plays the Challenge in the page. `check`, `e2e`, `build` and `test:browser` run in CI before every deploy.
 
 ---
 

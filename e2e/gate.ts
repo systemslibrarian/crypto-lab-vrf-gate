@@ -129,16 +129,23 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
  * readouts are rewritten with `textContent`), so the cheapest guarantee is to
  * assert the exemption stays empty: today the only `aria-hidden` elements are
  * the header's hamburger and GitHub SVGs, and neither owns a character.
+ *
+ * Two named exceptions, and only these two: the Challenge panel's result symbols
+ * (○, ✓, ×) in `#student-state-icon` and `#student-trial-icon`. They stand beside
+ * the same result in words, so screen readers skip them, and `contrast.ts`
+ * measures exactly these two like any other text. Nothing about them goes unchecked.
  */
+export const MEASURED_HIDDEN_ICONS = ['student-state-icon', 'student-trial-icon'];
 export async function expectNoHiddenLiveOutput(page: Page, label: string): Promise<void> {
-  const hidden = await page.evaluate(() =>
+  const hidden = await page.evaluate((measured) =>
     Array.from(document.querySelectorAll('[aria-hidden="true"]'))
+      .filter((el) => !measured.includes(el.id))
       .filter((el) => (el.textContent ?? '').trim().length > 0)
       .map(
         (el) =>
           `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}` +
           `.${(el.getAttribute('class') ?? '').trim()} — "${(el.textContent ?? '').trim().slice(0, 40)}"`
-      )
+      ), MEASURED_HIDDEN_ICONS
   );
   expect(hidden, `aria-hidden elements carrying text in state: ${label}`).toEqual([]);
 }
@@ -161,7 +168,11 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // into a named failure naming the locator.
   page.setDefaultTimeout(20_000);
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme);
+  // Top frame only: the Challenge runs Python in a sandboxed frame, where localStorage throws.
+  await page.addInitScript((t) => {
+    if (window.top !== window) return;
+    localStorage.setItem('theme', t);
+  }, theme);
   /* Not page.goto: a suite that navigates and starts asserting cannot
    * tell this lab's server from anyone else's. See e2e/identity.ts. */
   await assertThisLab(page, '.');
@@ -913,4 +924,18 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#beacon-summary')).toContainText('Honest round complete');
   await expect(page.locator('#beacon-log p', { hasText: 'V7 (honest)' })).toHaveCount(1);
   await scanAt('beacon round with seven validators');
+
+  // ── The Challenge ─────────────────────────────────────────────────────────
+  // Every folded part open, once with a finished batch and once with a run that
+  // stopped on an error. The worked program prints nothing, so the output box stays closed.
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click();
+  await page.locator('#student-load-worked').click();
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 });
+  await expect(page.locator('#student-wins')).toHaveText('10');
+  await scanAt('Challenge result');
+  await page.locator('#student-code').fill('def build_input(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n');
+  await page.locator('#student-run').click();
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 });
+  await scanAt('Challenge error');
 }

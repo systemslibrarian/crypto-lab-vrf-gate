@@ -1080,3 +1080,60 @@ footer p {
 #further-reading ul { padding-left: 1.25rem; }
 #further-reading li + li { margin-top: 0.9rem; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+
+/* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
+/* The shared callout and badges draw with --accent, which this lab only sets on .cl-hero. */
+.challenge-callout,
+#challenge {
+  --accent: var(--cyan);
+}
+.page-shell > .challenge-callout {
+  margin: 0 0 1rem;
+  background: var(--panel);
+}
+.challenge-callout a { font-weight: 700; }
+#challenge {
+  /* The shared panel reads these names. They point at this lab's own colours. */
+  --student-accent: var(--cyan);
+  --student-accent-hover: var(--cyan);
+  --student-accent-ink: #04121f;
+  --student-bg: var(--bg);
+  --student-bg-raised: var(--panel-strong);
+  --student-surface: var(--panel-strong);
+  --student-surface-2: var(--bg);
+  --student-surface-3: var(--line);
+  --student-border: var(--line);
+  --student-border-strong: var(--border-strong);
+  --student-text: var(--text);
+  --student-text-dim: var(--text-soft);
+  --student-text-muted: var(--text-soft);
+  --student-neutral: var(--text);
+  --student-neutral-bg: var(--panel-strong);
+  --student-ok: var(--green);
+  --student-ok-bg: var(--panel-strong);
+  --student-ok-ink: var(--text);
+  --student-warning: var(--amber);
+  --student-warning-bg: var(--panel-strong);
+  --student-alarm: var(--red);
+  --student-alarm-bg: var(--panel-strong);
+  --student-alarm-ink: var(--text);
+  --student-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  --student-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
+  box-sizing: border-box;
+  width: min(1440px, calc(100% - 24px));
+  margin: 1rem auto 1.5rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  color: var(--text);
+  /* Clears the sticky Crypto Lab bar when a link scrolls here. */
+  scroll-margin-top: 5rem;
+}
+@media (max-width: 480px) {
+  #challenge { width: calc(100% - 16px); padding: 1rem; }
+}
+#challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
+#challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }
+#challenge, #challenge :is(#student-code, input, select, pre, code) { font-variant-ligatures: none; }
