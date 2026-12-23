@@ -585,6 +585,9 @@ export async function auditContrast(page: Page): Promise<ContrastFailure[]> {
       // The Challenge panel's two result symbols are aria-hidden beside the same result in
       // words. They are measured here like any other text: see `expectNoHiddenLiveOutput`.
       if (el.id === 'student-state-icon' || el.id === 'student-trial-icon') return false;
+      // The exhibit strip's two-digit numbers are aria-hidden so each link is named by its
+      // title alone (shared page layout). They are measured here too: see the same function.
+      if (el.classList.contains('exhibit-strip-num')) return false;
       let n: Element | null = el;
       while (n) {
         if (n.getAttribute('aria-hidden') === 'true') return true;

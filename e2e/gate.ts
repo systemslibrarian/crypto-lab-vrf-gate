@@ -134,18 +134,26 @@ async function expectNotBlank(page: Page, label: string): Promise<void> {
  * (○, ✓, ×) in `#student-state-icon` and `#student-trial-icon`. They stand beside
  * the same result in words, so screen readers skip them, and `contrast.ts`
  * measures exactly these two like any other text. Nothing about them goes unchecked.
+ *
+ * One named class of exception besides: the exhibit strip's two-digit numbers
+ * (`span.exhibit-strip-num`, "01" to "06"). The shared page layout puts them in
+ * `aria-hidden` so each strip link is named by its exhibit title alone. They are
+ * static markup, not runtime output, and `contrast.ts` measures them like any
+ * other text, so they are not checked by nothing either.
  */
 export const MEASURED_HIDDEN_ICONS = ['student-state-icon', 'student-trial-icon'];
+export const MEASURED_HIDDEN_CLASSES = ['exhibit-strip-num'];
 export async function expectNoHiddenLiveOutput(page: Page, label: string): Promise<void> {
-  const hidden = await page.evaluate((measured) =>
+  const hidden = await page.evaluate(({ ids, classes }) =>
     Array.from(document.querySelectorAll('[aria-hidden="true"]'))
-      .filter((el) => !measured.includes(el.id))
+      .filter((el) => !ids.includes(el.id))
+      .filter((el) => !classes.some((c) => el.classList.contains(c)))
       .filter((el) => (el.textContent ?? '').trim().length > 0)
       .map(
         (el) =>
           `${el.tagName.toLowerCase()}${el.id ? '#' + el.id : ''}` +
           `.${(el.getAttribute('class') ?? '').trim()} — "${(el.textContent ?? '').trim().slice(0, 40)}"`
-      ), MEASURED_HIDDEN_ICONS
+      ), { ids: MEASURED_HIDDEN_ICONS, classes: MEASURED_HIDDEN_CLASSES }
   );
   expect(hidden, `aria-hidden elements carrying text in state: ${label}`).toEqual([]);
 }
