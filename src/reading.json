@@ -5,7 +5,7 @@
     "doi": "10.1109/sffcs.1999.814584",
     "catalogId": "CL23618",
     "checkedUtc": "2026-12-23",
-    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
+    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1's verifier and its pseudorandomness card."
   },
   {
     "doi": "10.17487/RFC9381",

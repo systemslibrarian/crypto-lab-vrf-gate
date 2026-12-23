@@ -185,7 +185,7 @@
         "doi": "10.1109/sffcs.1999.814584",
         "catalogId": "CL23618",
         "identityStatus": "OpenAlex title, DOI and first author Silvio Micali match the Master Catalog row. OpenAlex gives publication_year 2003 (the online date 2003-01-20) for the 40th FOCS proceedings (Cat. No.99CB37039); the catalog year 1999 is the conference year. The note keeps to the OpenAlex abstract.",
-        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
+        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the properties behind Exhibit 1's verifier and its pseudorandomness card."
       },
       {
         "doi": "10.1007/s00145-020-09364-x",
