@@ -239,16 +239,20 @@ pre,
   font-family: "IBM Plex Mono", "SFMono-Regular", monospace;
 }
 
-.page-shell {
-  position: relative;
+/* The page's one content column. <main> (in #app), the Challenge panel, Further reading,
+   Related demos and the scripture footer all sit in it, so they share its left and right edges. */
+.page-column {
   width: min(1440px, calc(100% - 24px));
   margin: 0 auto;
+}
+
+.page-shell {
+  position: relative;
   padding: 20px 0 56px;
 }
 
 .hero-panel,
-.section-card,
-footer {
+.section-card {
   animation: rise-in 540ms ease both;
 }
 
@@ -323,8 +327,7 @@ footer {
 .callout-card p,
 .attempt-card p,
 .deployment-card p,
-.summary-copy,
-footer p {
+.summary-copy {
   color: var(--text-soft);
 }
 
@@ -477,8 +480,7 @@ footer p {
   background: var(--panel-strong);
 }
 
-.section-card,
-footer {
+.section-card {
   margin-top: 1rem;
   padding: 1.4rem;
   border: 1px solid var(--line);
@@ -800,20 +802,6 @@ footer {
   color: var(--cyan);
 }
 
-footer p {
-  margin: 0;
-  text-align: center;
-}
-
-.scripture-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  font-size: 0.85rem;
-  border-top: 1px solid var(--line);
-  color: var(--text-muted);
-  margin-top: 2rem;
-}
-
 /* --- Layered teaching components --- */
 .primer-grid {
   display: grid;
@@ -961,8 +949,7 @@ footer p {
     padding: 2rem;
   }
 
-  .section-card,
-  footer {
+  .section-card {
     padding: 1.8rem;
   }
 
@@ -1026,8 +1013,7 @@ footer p {
   }
 
   .hero-panel,
-  .section-card,
-  footer {
+  .section-card {
     opacity: 1;
     transform: none;
   }
@@ -1035,7 +1021,7 @@ footer p {
 
 /* Prevent long, unbroken hex/proof strings from forcing horizontal scroll on phones. */
 @media (max-width: 480px) {
-  .page-shell {
+  .page-column {
     width: calc(100% - 16px);
   }
 
@@ -1064,22 +1050,95 @@ footer p {
 .cl-hero-why-text{margin:.35rem 0 0;font-size:.95rem;line-height:1.5;}
 @media (max-width:640px){.cl-hero{flex-direction:column;}.cl-hero-why{flex-basis:auto;width:100%;}.cl-hero-main{flex-basis:auto;min-width:0;}}
 
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 12px;
+/* ---- The exhibit strip: a jump menu to every exhibit, then the Challenge ----
+   --strip-line is the cell boundary: the lab's control-border colour, 3:1 against the page and
+   against a cell, hovered or not. Each cell draws its own top and left line; the list draws the
+   right and bottom edge, so every cell keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: var(--border-strong); margin: 0 0 1rem; }
+.exhibit-strip > ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
   background: var(--panel);
   color: var(--text);
-  overflow-wrap: anywhere;
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-soft); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--cyan) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--cyan); outline-offset: -2px; }
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--cyan); }
+.exhibit-strip-item[aria-current="true"] .exhibit-strip-num { color: var(--cyan); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+/* A strip link lands its exhibit just under the sticky Crypto Lab bar. */
+.page-shell > .section-card { scroll-margin-top: 5rem; }
+
+/* ---- The end of the page: Further reading, Related demos, the verse ---- */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  color: var(--text);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-soft); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
 #further-reading a { color: var(--text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  color: var(--cyan);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--cyan); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--line); color: var(--text-soft); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
+}
 
 /* ---- Student Challenge (the shared panel brings its own stylesheet) ---- */
 /* The shared callout and badges draw with --accent, which this lab only sets on .cl-hero. */
@@ -1120,8 +1179,7 @@ footer p {
   --student-display: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
   --student-mono: "IBM Plex Mono", "SFMono-Regular", monospace;
   box-sizing: border-box;
-  width: min(1440px, calc(100% - 24px));
-  margin: 1rem auto 1.5rem;
+  margin: 1rem 0 1.5rem;
   padding: 1.4rem;
   border: 1px solid var(--line);
   border-radius: 28px;
@@ -1132,7 +1190,7 @@ footer p {
   scroll-margin-top: 5rem;
 }
 @media (max-width: 480px) {
-  #challenge { width: calc(100% - 16px); padding: 1rem; }
+  #challenge { padding: 1rem; }
 }
 #challenge pre code { padding: 0; border: 0; background: none; font-size: inherit; }
 #challenge .student-query code { padding: 0; border: 0; background: none; border-radius: 0; }

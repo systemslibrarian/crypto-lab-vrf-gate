@@ -36,6 +36,7 @@ import {
   type VDFParams,
   type VDFResult,
 } from './vdf.js';
+import { mountExhibitStrip } from './exhibit-strip.js';
 import { openChallenge } from './student-challenge.js';
 
 interface AppState {
@@ -297,6 +298,16 @@ function renderApp(): void {
         <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" aria-pressed="false">🌙</button>
       </header>
       <aside class="challenge-callout" aria-label="Student challenge"><a href="#challenge">🎯 Challenge — write your own attack in Python and measure it →</a></aside>
+      <nav class="exhibit-strip" aria-label="Exhibits">
+        <ol role="list">
+          <li><a class="exhibit-strip-item" href="#exhibit-vrf"><span class="exhibit-strip-num" aria-hidden="true">01</span> What Is a VRF? The Public-Key Hash</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-vdf"><span class="exhibit-strip-num" aria-hidden="true">02</span> What Is a VDF? The Time-Lock</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-problem"><span class="exhibit-strip-num" aria-hidden="true">03</span> The Blockchain Randomness Problem</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-beacon"><span class="exhibit-strip-num" aria-hidden="true">04</span> Live Beacon Simulation</a></li>
+          <li><a class="exhibit-strip-item" href="#exhibit-deployments"><span class="exhibit-strip-num" aria-hidden="true">05</span> Real-World Deployments</a></li>
+          <li><a class="exhibit-strip-item" href="#challenge"><span class="exhibit-strip-num" aria-hidden="true">06</span> Challenge</a></li>
+        </ol>
+      </nav>
 
       <section class="section-card primer" id="primer">
         <div class="section-heading compact">
@@ -1726,6 +1737,7 @@ function bindControls(): void {
 
 async function boot(): Promise<void> {
   renderApp();
+  mountExhibitStrip(app);
   initThemeToggle();
   bindControls();
   appState.vrf.keyPair = await vrfKeyGen();

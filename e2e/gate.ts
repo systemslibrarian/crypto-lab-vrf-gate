@@ -77,11 +77,11 @@ export async function settle(page: Page): Promise<void> {
  * visible state is an animation, in a stylesheet whose reduced-motion block
  * cancels that animation without restoring its end state — the element then
  * renders at `opacity: 0` for every reader with the preference set. Every
- * `.section-card` and the footer run `rise-in`, which starts at `opacity: 0`,
- * so this page is exactly that shape. It is safe for two independent reasons:
- * the reduced-motion block collapses the duration to 0.001ms rather than
- * setting `animation: none` (so the `both` fill still lands on the end state),
- * and it additionally re-states `opacity: 1; transform: none` for those three
+ * `.section-card` runs `rise-in`, which starts at `opacity: 0`, so this page
+ * is exactly that shape. It is safe for two independent reasons: the
+ * reduced-motion block collapses the duration to 0.001ms rather than setting
+ * `animation: none` (so the `both` fill still lands on the end state), and it
+ * additionally re-states `opacity: 1; transform: none` for the animated
  * selectors. This assertion is what keeps either of those from being deleted
  * silently.
  *
