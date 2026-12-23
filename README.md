@@ -88,11 +88,6 @@ npm install
 npm run dev
 ```
 
-## Related Demos
-- [crypto-lab-drbg-arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/) — deterministic random bit generators, the NIST SP 800-90A side of randomness.
-- [crypto-lab-corrupted-oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/) — what happens when a random number generator is backdoored or biased.
-- [crypto-lab-commit-gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/) — the commitment schemes behind commit-reveal randomness beacons.
-
 ## Build & Verify
 
 ```bash
@@ -123,11 +118,30 @@ then `vitest run src/challenge`. The kit's tests also run alone with
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original VRF paper.** Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130. [doi:10.1109/sffcs.1999.814584](https://doi.org/10.1109/sffcs.1999.814584). Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks.
 - **VRF specification.** S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023. [doi:10.17487/RFC9381](https://doi.org/10.17487/RFC9381). The defining ECVRF function and encoding reference for the VRF component.
 - **Deterministic nonce generation.** T. Pornin. Deterministic Usage of the Digital Signature Algorithm (DSA) and Elliptic Curve Digital Signature Algorithm (ECDSA). RFC 6979, RFC Editor, 2013. [doi:10.17487/RFC6979](https://doi.org/10.17487/RFC6979). The nonce-generation specification used by the ECVRF implementation.
 - **P-256 domain parameters.** Lily Chen, Dustin Moody, Andrew Regenscheid, Angela Robinson, Karen Randall. Recommendations for Discrete Logarithm-based Cryptography: Elliptic Curve Domain Parameters. NIST SP 800-186, 2023. [doi:10.6028/NIST.SP.800-186](https://doi.org/10.6028/NIST.SP.800-186). Defines the P-256 curve parameters used by the ECVRF-P256-SHA256-TAI implementation. RFC 9381 separately defines the VRF and its encoding; this curve reference is not a specification of the page’s separate toy VDF.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381.
+- **Wesolowski VDF construction.** Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147. [doi:10.1007/s00145-020-09364-x](https://doi.org/10.1007/s00145-020-09364-x). The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits.
+- **Survey of randomness beacons.** Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92. [doi:10.1109/SP46215.2023.10179419](https://doi.org/10.1109/SP46215.2023.10179419). Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives.
+- **RANDAO manipulation attacks.** Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887. [doi:10.1145/3719027.3744852](https://doi.org/10.1145/3719027.3744852). Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [VDF](https://systemslibrarian.github.io/crypto-lab-vdf/)
+- [Icy DVRF](https://systemslibrarian.github.io/crypto-lab-icy-dvrf/)
+- [Commit Gate](https://systemslibrarian.github.io/crypto-lab-commit-gate/)
+- [Pulse Chain](https://systemslibrarian.github.io/crypto-lab-pulse-chain/)
+- [Corrupted Oracle](https://systemslibrarian.github.io/crypto-lab-corrupted-oracle/)
+- [DRBG Arena](https://systemslibrarian.github.io/crypto-lab-drbg-arena/)
+
+<!-- END GENERATED RELATED DEMOS -->

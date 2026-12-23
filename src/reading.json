@@ -1,5 +1,13 @@
 [
   {
+    "label": "Original VRF paper",
+    "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
+    "doi": "10.1109/sffcs.1999.814584",
+    "catalogId": "CL23618",
+    "checkedUtc": "2026-12-23",
+    "note": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
+  },
+  {
     "doi": "10.17487/RFC9381",
     "citation": "S. Goldberg, L. Reyzin, D. Papadopoulos, J. Včelák. Verifiable Random Functions (VRFs). RFC 9381, 2023.",
     "catalogId": "CL18997",
@@ -30,5 +38,29 @@
     "catalogId": "CL18621",
     "checkedUtc": "2026-12-22",
     "note": "Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381."
+  },
+  {
+    "label": "Wesolowski VDF construction",
+    "citation": "Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147.",
+    "doi": "10.1007/s00145-020-09364-x",
+    "catalogId": "CL613",
+    "checkedUtc": "2026-12-23",
+    "note": "The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits."
+  },
+  {
+    "label": "Survey of randomness beacons",
+    "citation": "Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92.",
+    "doi": "10.1109/SP46215.2023.10179419",
+    "catalogId": "CL316",
+    "checkedUtc": "2026-12-23",
+    "note": "Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives."
+  },
+  {
+    "label": "RANDAO manipulation attacks",
+    "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887.",
+    "doi": "10.1145/3719027.3744852",
+    "catalogId": "CL10529",
+    "checkedUtc": "2026-12-23",
+    "note": "Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge."
   }
 ]

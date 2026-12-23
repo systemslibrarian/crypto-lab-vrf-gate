@@ -78,6 +78,71 @@
       "checkedUtc": "2026-12-22T01:48:05.763119+00:00",
       "catalogRowAtCheck": 43654,
       "catalogIdentityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22."
+    },
+    {
+      "doi": "10.1109/sffcs.1999.814584",
+      "title": "Verifiable Random Functions",
+      "authors": [
+        "Silvio Micali",
+        "Michael Rabin",
+        "Salil Vadhan"
+      ],
+      "year": 1999,
+      "venue": "40th Annual Symposium on Foundations of Computer Science (Cat. No.99CB37039)",
+      "pages": "120–130",
+      "catalogId": "CL23618",
+      "citation": "Silvio Micali, Michael Rabin, Salil Vadhan. Verifiable Random Functions. 40th Annual Symposium on Foundations of Computer Science (FOCS), IEEE, 1999, pp. 120-130.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/sffcs.1999.814584"
+    },
+    {
+      "doi": "10.1007/s00145-020-09364-x",
+      "title": "Efficient Verifiable Delay Functions",
+      "authors": [
+        "Benjamin Wesolowski"
+      ],
+      "year": 2020,
+      "venue": "Journal of Cryptology",
+      "volume": "33",
+      "issue": "4",
+      "pages": "2113–2147",
+      "catalogId": "CL613",
+      "citation": "Benjamin Wesolowski. Efficient Verifiable Delay Functions. Journal of Cryptology 33(4), 2020, pp. 2113-2147.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-020-09364-x"
+    },
+    {
+      "doi": "10.1109/SP46215.2023.10179419",
+      "title": "SoK: Distributed Randomness Beacons",
+      "authors": [
+        "Kevin Choi",
+        "Aathira Manoj",
+        "Joseph Bonneau"
+      ],
+      "year": 2023,
+      "venue": "IEEE Symposium on Security and Privacy (SP)",
+      "pages": "75–92",
+      "catalogId": "CL316",
+      "citation": "Kevin Choi, Aathira Manoj, Joseph Bonneau. SoK: Distributed Randomness Beacons. IEEE Symposium on Security and Privacy (SP), 2023, pp. 75-92.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1109/SP46215.2023.10179419"
+    },
+    {
+      "doi": "10.1145/3719027.3744852",
+      "title": "Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon",
+      "authors": [
+        "Ábel Nagy",
+        "János Tapolcai",
+        "István András Seres",
+        "Bence Ladóczki"
+      ],
+      "year": 2025,
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "873–887",
+      "catalogId": "CL10529",
+      "citation": "Ábel Nagy, János Tapolcai, István András Seres, Bence Ladóczki. Forking the RANDAO: Manipulating Ethereum's Distributed Randomness Beacon. ACM CCS 2025, pp. 873-887.",
+      "checkedUtc": "2026-12-23",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/3719027.3744852"
     }
   ],
   "catalogSelection": {
@@ -115,6 +180,30 @@
         "catalogReviewStatusAtCheck": "Reviewed",
         "identityStatus": "Exact DOI and title matched against the current Master Catalog on 2026-12-22.",
         "selectionReason": "Defines SHA-256, used by the RFC 9381 ciphersuite and its deterministic-nonce machinery. Read the VRF-specific hashing domains and try-and-increment procedure in RFC 9381."
+      },
+      {
+        "doi": "10.1109/sffcs.1999.814584",
+        "catalogId": "CL23618",
+        "identityStatus": "OpenAlex title, DOI and first author Silvio Micali match the Master Catalog row. OpenAlex gives publication_year 2003 (the online date 2003-01-20) for the 40th FOCS proceedings (Cat. No.99CB37039); the catalog year 1999 is the conference year. The note keeps to the OpenAlex abstract.",
+        "selectionReason": "Defines the VRF: a pseudorandom function whose keyholder can also prove that one value is correct without making the values at other inputs predictable, the two properties Exhibit 1 checks."
+      },
+      {
+        "doi": "10.1007/s00145-020-09364-x",
+        "catalogId": "CL613",
+        "identityStatus": "OpenAlex title, DOI and first author Benjamin Wesolowski match the Master Catalog row (catalog year 2018 is the ePrint 2018/623 year; OpenAlex gives the 2020 journal edition). OpenAlex has no abstract; the note keeps to the title and to what the lab's own README and Exhibit 2 say of the construction.",
+        "selectionReason": "The construction behind Exhibit 2 and the beacon: y = g^(2^T) with a proof of one group element, a delay only in a group whose order nobody knows; this lab's toy modulus has a public order, which the Challenge exploits."
+      },
+      {
+        "doi": "10.1109/SP46215.2023.10179419",
+        "catalogId": "CL316",
+        "identityStatus": "The Master Catalog row lists the ePrint 2023/728 version without a DOI; OpenAlex gives the published IEEE S&P 2023 edition with the same title, year and first author Kevin Choi. The note keeps to the OpenAlex abstract.",
+        "selectionReason": "Compares beacon protocols by unbiasability and unpredictability and lists the common ways to predict or bias a beacon's output with their countermeasures, which places the commit-reveal and VDF beacon of Exhibits 3 and 4 among the alternatives."
+      },
+      {
+        "doi": "10.1145/3719027.3744852",
+        "catalogId": "CL10529",
+        "identityStatus": "OpenAlex title, DOI and year match the Master Catalog row; its raw author string for the first author is Ábel Nagy, as in the catalog (its linked author profile reads András Nagy). The note keeps to the OpenAlex abstract.",
+        "selectionReason": "Analyses how Ethereum validators can bias RANDAO by withholding their own block (selfish mixing) or by forking out an honest proposer's block, the deployed form of the last-revealer withholding in Exhibits 3 and 4 and the Challenge."
       }
     ]
   },

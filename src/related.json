@@ -1,0 +1,26 @@
+[
+  {
+    "id": "vdf",
+    "title": "VDF"
+  },
+  {
+    "id": "icy-dvrf",
+    "title": "Icy DVRF"
+  },
+  {
+    "id": "commit-gate",
+    "title": "Commit Gate"
+  },
+  {
+    "id": "pulse-chain",
+    "title": "Pulse Chain"
+  },
+  {
+    "id": "corrupted-oracle",
+    "title": "Corrupted Oracle"
+  },
+  {
+    "id": "drbg-arena",
+    "title": "DRBG Arena"
+  }
+]
