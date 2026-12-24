@@ -65,7 +65,7 @@ dictionary:
 - `"delay"`: T as a whole number (2^40).
 
 Your program must return `bytes` with exactly 0 or 81 bytes. Anything else stops the run as an error.
-On the page your program has 4 seconds per game: that is your reveal window. 2^40 squarings in a
+Your program has 4 seconds per game, as on the page: that is your reveal window. 2^40 squarings in a
 row would take about 13 days at a million squarings per second. The game itself never does them: it
 knows the factors of N and uses them. `xor(a, b, ...)` and the other helpers of the page are in scope
 here too.
@@ -73,12 +73,17 @@ here too.
 `run_game.py` prints what happened in each game, then your success rate with a 95% interval.
 Add `--trials 20` to play more games.
 
+As on the page, your program runs in its own Python process and gets only the methods of the oracle.
+The secret values stay in the other process. Your program may use 4 seconds for each game. An error, a
+broken rule or more time than that ends the whole run, and the stopped game is not a win and not a loss.
+
 ## What is in the kit
 
 - `starters/`: programs for you to finish.
 - `solutions/`: one worked answer for each exercise. Try it yourself first.
 - `oracle.py`: the beacon round and the rules of the game.
 - `run_game.py`: plays the games and counts the wins.
+- `labkit/separate_process.py`: runs your program in its own process.
 - `labkit/`: the VRF code (checked against RFC 9381) and small helper functions. You do not need to read it.
 - `tests/` and `fixtures/`: checks for the kit itself. Run them with
   `python3 -m unittest discover -s tests`.

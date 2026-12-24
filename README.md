@@ -95,7 +95,7 @@ npm run check        # phase logic checks + RFC 9381 known-answer test
 npm run e2e          # headless Chromium: drives the real UI + axe accessibility scan
 npm run build        # reading-list check, publish-request test, type check, production build
 npm run test:browser # Playwright: 36 claims tests, 2 axe scans and 14 Challenge tests
-npm test             # the kit's 14 Python tests, then npm run check, the publish-request test
+npm test             # the kit's 21 Python tests, then npm run check, the publish-request test
                      # and the 26 Vitest tests of the Challenge game
 npm run test:challenge-mutations  # 44 deliberate mistakes in the game, each caught by a named test
 ```
