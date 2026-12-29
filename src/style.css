@@ -564,7 +564,8 @@ pre,
   align-items: center;
   min-height: 44px;
   padding: 0.7rem 1rem;
-  border-radius: 999px;
+  /* Still a pill on one line; a longer message gets a rounded box its text stays inside. */
+  border-radius: 22px;
   border: 1px solid var(--line);
 }
 
@@ -1006,6 +1007,13 @@ pre,
 
   .glossary {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Beside the controls the log takes its pane's height, whatever that is, and scrolls inside. */
+  .beacon-log {
+    height: 0;
+    min-height: max(260px, 100%);
+    max-height: none;
   }
 }
 

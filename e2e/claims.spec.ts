@@ -930,6 +930,7 @@ for (const width of [1600, 1024, 768, 380]) {
           .filter((el) => el.scrollWidth > el.clientWidth)
           .map((el) => el.textContent),
         proofLinesCut: proof.scrollHeight - proof.clientHeight,
+        belowBeaconLog: box('.beacon-log-card').bottom - box('.beacon-log').bottom,
       };
     });
     expect(layout.cardShare, 'the two panes fill the card').toBeGreaterThan(0.8);
@@ -937,6 +938,7 @@ for (const width of [1600, 1024, 768, 380]) {
     expect(layout.tallestButton, 'buttons keep their own height').toBeLessThan(70);
     expect(layout.overflowing, 'headings and formulas stay inside their boxes').toEqual([]);
     expect(layout.proofLinesCut, 'the whole proof is visible').toBeLessThanOrEqual(1);
+    expect(layout.belowBeaconLog, 'the beacon log reaches the foot of its pane').toBeLessThan(24);
   });
 }
 
