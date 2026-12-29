@@ -903,6 +903,43 @@ test('nothing carrying the hidden attribute is still painted', async ({ page, er
   expect(leaks, '[hidden]{display:none} loses to any author display rule').toEqual([]);
 });
 
+for (const width of [1600, 1024, 768, 380]) {
+  test(`the VRF exhibit uses the full card and nothing in it is stretched or cut at ${width}px`, async ({
+    page,
+    errors,
+  }) => {
+    void errors;
+    await page.setViewportSize({ width, height: 900 });
+    await open(page);
+    await page.locator('#exhibit-vrf .math-reveal > summary').click();
+
+    const layout = await page.evaluate(() => {
+      const box = (sel: string) => document.querySelector(sel)!.getBoundingClientRect();
+      const proof = document.querySelector<HTMLTextAreaElement>('#vrf-verify-proof')!;
+      return {
+        cardShare: box('.vrf-grid').width / box('#exhibit-vrf').width,
+        headingAbove: box('#exhibit-vrf .section-heading').bottom <= box('.vrf-grid').top,
+        tallestButton: Math.max(
+          ...Array.from(document.querySelectorAll('.vrf-grid button')).map(
+            (el) => el.getBoundingClientRect().height,
+          ),
+        ),
+        overflowing: Array.from(
+          document.querySelectorAll('.property-card h3, #exhibit-vrf .math-step-label'),
+        )
+          .filter((el) => el.scrollWidth > el.clientWidth)
+          .map((el) => el.textContent),
+        proofLinesCut: proof.scrollHeight - proof.clientHeight,
+      };
+    });
+    expect(layout.cardShare, 'the two panes fill the card').toBeGreaterThan(0.8);
+    expect(layout.headingAbove, 'the heading sits above the panes, not beside them').toBe(true);
+    expect(layout.tallestButton, 'buttons keep their own height').toBeLessThan(70);
+    expect(layout.overflowing, 'headings and formulas stay inside their boxes').toEqual([]);
+    expect(layout.proofLinesCut, 'the whole proof is visible').toBeLessThanOrEqual(1);
+  });
+}
+
 test('the page never sells the toy VDF as providing a delay', async ({ page, errors }) => {
   void errors;
   await open(page);

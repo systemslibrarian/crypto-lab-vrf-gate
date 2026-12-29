@@ -355,8 +355,8 @@ function renderApp(): void {
         </dl>
       </section>
 
-      <section class="section-card split-pane" id="exhibit-vrf">
-        <div class="section-heading">
+      <section class="section-card" id="exhibit-vrf">
+        <div class="section-heading compact">
           <p class="section-index">Exhibit 1</p>
           <h2>What Is a VRF? The Public-Key Hash</h2>
           <p>
@@ -472,7 +472,7 @@ function renderApp(): void {
             </div>
             <div class="field-group">
               <label for="vrf-verify-proof">Proof π</label>
-              <textarea id="vrf-verify-proof" rows="7"></textarea>
+              <textarea id="vrf-verify-proof" rows="9"></textarea>
             </div>
             <div class="button-row">
               <button id="vrf-verify" type="button">Verify</button>

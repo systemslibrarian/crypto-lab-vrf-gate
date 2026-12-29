@@ -214,6 +214,12 @@ textarea {
   min-height: 80px;
 }
 
+/* The proof wraps to a different number of lines at every width. Where the browser can size the
+   box to its text, no line is cut off; elsewhere the rows attribute covers the desktop widths. */
+#vrf-verify-proof {
+  field-sizing: content;
+}
+
 input:focus-visible,
 textarea:focus-visible,
 button:focus-visible,
@@ -508,6 +514,12 @@ pre,
   gap: 1rem;
 }
 
+/* One pane is far longer than the other here, so each ends at its own content. */
+.vrf-grid,
+.vdf-layout {
+  align-items: start;
+}
+
 .pane-card,
 .attempt-card,
 .timeline-card,
@@ -522,9 +534,12 @@ pre,
   padding: 1rem;
 }
 
+/* A pane that is stretched to its neighbour's height keeps its rows at their own height; without
+   align-content the spare height is shared out and buttons and status pills turn into ovals. */
 .pane-card {
   display: grid;
   gap: 1rem;
+  align-content: start;
 }
 
 .pane-header,
@@ -535,6 +550,12 @@ pre,
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
+}
+
+/* The full-width input rule would squeeze the label and leave the checkbox mid-row. */
+.switch-row input {
+  flex: none;
+  width: auto;
 }
 
 .warning-banner,
@@ -671,12 +692,24 @@ pre,
   color: var(--magenta);
 }
 
-.property-grid,
-.metric-grid,
 .attempt-grid,
 .timeline-grid,
 .deployment-grid {
   grid-template-columns: 1fr;
+}
+
+/* An opened card grows alone; its neighbours stay closed at their own height. */
+.deployment-grid {
+  align-items: start;
+}
+
+.attempt-grid,
+.deployment-grid {
+  margin-bottom: 0.9rem;
+}
+
+.post-quantum-note + .post-quantum-note {
+  margin-top: 0.9rem;
 }
 
 .metric-card.wide {
@@ -705,6 +738,13 @@ pre,
 
 .green-fill {
   background: linear-gradient(90deg, rgba(0, 255, 136, 0.2), var(--green));
+}
+
+/* These cards sit inside a pane, so their column count follows the pane's width, not the
+   window's: two columns only where a heading and a hex readout fit in each. */
+.property-grid,
+.metric-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
 }
 
 .timing-grid {
@@ -745,11 +785,17 @@ pre,
   white-space: pre-wrap;
 }
 
+/* Spare height in this pane goes to the log, not to its heading. */
+.beacon-log-card {
+  grid-template-rows: auto 1fr;
+}
+
 .beacon-log {
   min-height: 260px;
   max-height: 420px;
   overflow: auto;
   display: grid;
+  align-content: start;
   gap: 0.7rem;
   padding: 1rem;
   border-radius: 20px;
@@ -902,6 +948,7 @@ pre,
   font-size: 0.86rem;
   line-height: 1.5;
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .math-aside {
@@ -937,9 +984,7 @@ pre,
   .vdf-layout,
   .beacon-layout,
   .timeline-grid,
-  .property-grid,
   .attempt-grid,
-  .metric-grid,
   .deployment-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
