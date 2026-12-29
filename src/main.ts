@@ -500,7 +500,7 @@ function renderApp(): void {
             <p class="warning-subnote">
               <code>N = p · n</code> is the product of the NIST P-256 field prime and curve order —
               both public constants. Knowing the factors, anyone reduces the exponent mod
-              <code>λ(N)</code> and gets this same output in one modular exponentiation, skipping
+              <code>λ(N)</code> and gets this same output in two short modular exponentiations, skipping
               every squaring below. The “Skip the delay” button does it, so you can check. A real
               VDF needs a modulus whose order nobody knows.
             </p>
@@ -530,7 +530,7 @@ function renderApp(): void {
             </div>
             <p id="vdf-skip-status" class="status-pill" data-tone="neutral" role="status" aria-live="polite">
               The factors of N are published, so the delay can be skipped outright. Press “Skip the
-              delay” to get the same y from one modular exponentiation, at any T.
+              delay” to get the same y from two short modular exponentiations, at any T.
             </p>
             <div class="metric-grid">
               <div class="metric-card wide">
@@ -796,8 +796,8 @@ predictable within the reveal window.</pre>
           <p>
             The factors are therefore not merely findable, they are already known to everyone. Anyone
             can compute <code>λ(N) = lcm(p − 1, n − 1)</code>, reduce the exponent to
-            <code>2<sup>T</sup> mod λ(N)</code>, and get the identical output from a
-            <em>single</em> modular exponentiation — for any T, however far you push the slider. So
+            <code>2<sup>T</sup> mod λ(N)</code>, and get the identical output from
+            <em>two</em> short modular exponentiations — for any T, however far you push the slider. So
             the sequential delay here is not weak, it is <strong>zero</strong>. The progress bar
             measures how long your browser chose to take the long way round, not work an adversary
             would be forced to do. Do not take this on faith: the “Skip the delay (λ shortcut)”
@@ -1342,7 +1342,7 @@ function resetVdfShortcutReadout(): void {
   requireElement<HTMLElement>('#vdf-skip-exponent').textContent = 'Skip the delay to populate the reduced exponent.';
   setStatus(
     requireElement<HTMLElement>('#vdf-skip-status'),
-    'The factors of N are published, so the delay can be skipped outright. Press “Skip the delay” to get the same y from one modular exponentiation, at any T.',
+    'The factors of N are published, so the delay can be skipped outright. Press “Skip the delay” to get the same y from two short modular exponentiations, at any T.',
     'neutral',
   );
 }
@@ -1412,9 +1412,9 @@ function renderVdfShortcutStatus(): void {
   const chain = appState.vdf.result;
   const comparable = chain !== null && chain.input === shortcut.g && chain.steps === shortcut.T;
   const headline =
-    `y = ${shortHex(shortcut.y, 24)} in ${shortcut.timeMs.toFixed(2)}ms — one modular exponentiation ` +
-    `in place of all ${shortcut.T.toLocaleString()} sequential squarings. λ(N) = lcm(p − 1, n − 1) is public, so the exponent reduces to 2^T mod λ(N) ` +
-    `and this cost is the same at every T the slider offers.`;
+    `y = ${shortHex(shortcut.y, 24)} in ${shortcut.timeMs.toFixed(2)}ms — two short modular exponentiations ` +
+    `in place of all ${shortcut.T.toLocaleString()} sequential squarings: 2^T mod λ(N), then g to that power mod N. λ(N) = lcm(p − 1, n − 1) is public, ` +
+    `so the exponent reduces, and this cost is almost the same at every T the slider offers.`;
 
   if (!comparable || chain === null) {
     setStatus(
@@ -1464,10 +1464,13 @@ async function verifyCurrentVdf(): Promise<void> {
     // round is forced, and on this toy modulus it is not. The ratio is verification versus
     // recomputing the chain — real, and not a delay any adversary has to pay. At the small
     // end of the slider the chain can be the shorter of the two, and then the line says so.
+    // "Saves nothing" is only for a check that was the slower one; a saving under 5% is "next to nothing".
     const comparison =
       speedup >= 1.05
         ? `${speedup.toFixed(1)}× cheaper than replaying the squarings`
-        : `the chain took ${speedup.toFixed(1)}× as long, so at this T checking saves nothing over replaying the squarings`;
+        : speedup >= 1
+          ? `the chain took ${speedup.toFixed(1)}× as long, so at this T checking saves next to nothing over replaying the squarings`
+          : `the chain took ${speedup.toFixed(1)}× as long, so at this T checking saves nothing over replaying the squarings`;
     requireElement<HTMLElement>('#vdf-speedup').textContent =
       `Verification took ${verifyMs.toFixed(2)}ms versus ${result.timeMs.toFixed(1)}ms to recompute the chain — ${comparison}. That ratio is verification vs. recomputation, not a delay an adversary is forced to pay: this toy's N has published factors, so the chain is skippable.`;
     return;
@@ -1602,7 +1605,7 @@ async function runBeaconDemo(): Promise<void> {
         : `Beacon verification failed: ${verification.failures.join('; ')}`,
     );
     // What the VDF does here is nothing: this toy modulus has published factors, so the
-    // "delay" a malicious validator would have to wait out costs one modular exponentiation.
+    // "delay" a malicious validator would have to wait out costs two short modular exponentiations.
     // The claim that the VDF blinds their choice is a claim about the construction, and
     // Exhibit 2's shortcut button falsifies it for this instance.
     appState.beacon.summary = malicious

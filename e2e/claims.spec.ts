@@ -579,10 +579,11 @@ test('the lambda shortcut lands on the identical y the squaring chain produced',
   );
 
   // An exponentiation squares too, so the page may only say which squarings it replaces.
-  expect(skip).toContain('one modular exponentiation in place of all 65,536 sequential squarings');
+  expect(skip).toContain('two short modular exponentiations in place of all 65,536 sequential squarings');
+  expect(skip).not.toContain('one modular exponentiation');
   expect(skip).not.toContain('zero squarings');
 
-  // One modular exponentiation against tens of thousands of squarings.
+  // Two short modular exponentiations against tens of thousands of squarings.
   const skipMs = num(skip.split('in')[1]);
   expect(skipMs).toBeLessThan(Math.max(chainMs, 1));
 });

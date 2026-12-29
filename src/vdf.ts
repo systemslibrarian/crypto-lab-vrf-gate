@@ -21,8 +21,8 @@ export interface VDFResult {
 // Their product is a valid modulus for the Wesolowski construction in form only:
 // a VDF's delay guarantee requires that NOBODY knows how N factors, and here
 // everybody does. Given p and n, an adversary computes lambda(N) = lcm(p-1, n-1),
-// reduces the exponent to 2^T mod lambda(N), and reproduces the output with ONE
-// modular exponentiation for any T. The sequential delay is not small; it is
+// reduces the exponent to 2^T mod lambda(N), and reproduces the output with TWO
+// short modular exponentiations for any T. The sequential delay is not small; it is
 // nonexistent. Real deployments use an RSA modulus from a ceremony where no
 // participant learns the factors, or a class group of unknown order.
 const TOY_P = 0xffffffff00000001000000000000000000000000ffffffffffffffffffffffffn;
@@ -286,7 +286,7 @@ export interface VDFShortcut {
  * A VDF's entire guarantee is that reaching y costs T sequential squarings. That rests on
  * nobody knowing how N factors. Here everybody does: N = TOY_P * TOY_Q, two constants
  * published in FIPS 186-4. So anyone computes lambda(N) = lcm(p-1, q-1), reduces the
- * exponent to 2^T mod lambda(N), and gets the identical y from ONE modular exponentiation.
+ * exponent to 2^T mod lambda(N), and gets the identical y from TWO short modular exponentiations.
  * g^(2^T) = g^(2^T mod lambda(N)) (mod N) whenever gcd(g, N) = 1, for any T however large.
  *
  * Returns null when the shortcut genuinely does not apply — a modulus that is not this toy
