@@ -1412,8 +1412,8 @@ function renderVdfShortcutStatus(): void {
   const chain = appState.vdf.result;
   const comparable = chain !== null && chain.input === shortcut.g && chain.steps === shortcut.T;
   const headline =
-    `y = ${shortHex(shortcut.y, 24)} in ${shortcut.timeMs.toFixed(2)}ms — one modular exponentiation, ` +
-    `zero squarings. λ(N) = lcm(p − 1, n − 1) is public, so the exponent reduces to 2^T mod λ(N) ` +
+    `y = ${shortHex(shortcut.y, 24)} in ${shortcut.timeMs.toFixed(2)}ms — one modular exponentiation ` +
+    `in place of all ${shortcut.T.toLocaleString()} sequential squarings. λ(N) = lcm(p − 1, n − 1) is public, so the exponent reduces to 2^T mod λ(N) ` +
     `and this cost is the same at every T the slider offers.`;
 
   if (!comparable || chain === null) {
