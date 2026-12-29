@@ -1462,9 +1462,14 @@ async function verifyCurrentVdf(): Promise<void> {
     );
     // Deliberately NOT called a speedup: an unqualified "N× faster" implies the long way
     // round is forced, and on this toy modulus it is not. The ratio is verification versus
-    // recomputing the chain — real, and not a delay any adversary has to pay.
+    // recomputing the chain — real, and not a delay any adversary has to pay. At the small
+    // end of the slider the chain can be the shorter of the two, and then the line says so.
+    const comparison =
+      speedup >= 1.05
+        ? `${speedup.toFixed(1)}× cheaper than replaying the squarings`
+        : `the chain took ${speedup.toFixed(1)}× as long, so at this T checking saves nothing over replaying the squarings`;
     requireElement<HTMLElement>('#vdf-speedup').textContent =
-      `Verification took ${verifyMs.toFixed(2)}ms versus ${result.timeMs.toFixed(0)}ms to recompute the chain — ${speedup.toFixed(1)}× cheaper than replaying the squarings. That ratio is verification vs. recomputation, not a delay an adversary is forced to pay: this toy's N has published factors, so the chain is skippable.`;
+      `Verification took ${verifyMs.toFixed(2)}ms versus ${result.timeMs.toFixed(1)}ms to recompute the chain — ${comparison}. That ratio is verification vs. recomputation, not a delay an adversary is forced to pay: this toy's N has published factors, so the chain is skippable.`;
     return;
   }
 

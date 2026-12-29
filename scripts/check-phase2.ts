@@ -1,4 +1,5 @@
 import { utf8ToBytes } from '../src/utils/bytes.js';
+import { powerOfTwoDivmod, powerOfTwoMod } from '../src/utils/vdfMath.js';
 import { TOY_PARAMS, hashToGroup, hashToPrime, isProbablePrime, skipVdfDelay, vdfEval, vdfProve, vdfVerify } from '../src/vdf.js';
 
 function assert(condition: boolean, message: string): void {
@@ -44,6 +45,12 @@ async function main(): Promise<void> {
     const params = { ...TOY_PARAMS, T: 1 << T_exp, T_exp };
     const chain = await vdfEval(g, params);
     const shortcut = skipVdfDelay(g, params);
+    // The verifier's quick r = 2^T mod ell must be the remainder the prover's long division gives.
+    const ell = await hashToPrime(g, chain.y, params.T);
+    assert(
+      powerOfTwoMod(params.T, ell) === powerOfTwoDivmod(params.T, ell).remainder,
+      `The verifier's remainder differed from the prover's at T = 2^${T_exp}`,
+    );
     assert(shortcut !== null, `Expected the lambda shortcut to apply at T = 2^${T_exp}`);
     assert(
       shortcut?.y === chain.y,

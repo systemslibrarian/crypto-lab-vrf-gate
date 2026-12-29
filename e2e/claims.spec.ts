@@ -514,6 +514,30 @@ test('the Wesolowski identity verifies, and the check names the T it was built f
   expect(cost).toContain('not a delay an adversary is forced to pay');
 });
 
+test('a check that ran slower than the chain is never called cheaper', async ({ page, errors }) => {
+  void errors;
+  await open(page);
+
+  await page.locator('#vdf-evaluate').click();
+  await expect(page.locator('#vdf-output')).not.toHaveText('—', { timeout: 60_000 });
+  // The chain is already timed, in its worker. Make the page's own clock jump a minute between
+  // readings, so the check that follows is the slower of the two on any machine.
+  await page.evaluate(`
+    (() => {
+      const now = performance.now.bind(performance);
+      let jumps = 0;
+      performance.now = () => now() + 60_000 * (jumps += 1);
+    })()
+  `);
+  await page.locator('#vdf-verify').click();
+  await expect(page.locator('#vdf-verify-status')).toHaveAttribute('data-tone', 'good');
+
+  const cost = await text(page, '#vdf-speedup');
+  expect(num(cost.split('took')[1])).toBeGreaterThan(num(cost.split('versus')[1]));
+  expect(cost).toContain('checking saves nothing over replaying the squarings');
+  expect(cost).not.toContain('cheaper');
+});
+
 test('verifying before evaluating refuses instead of reporting a result', async ({
   page,
   errors,
@@ -901,6 +925,24 @@ test('nothing carrying the hidden attribute is still painted', async ({ page, er
       .map((el) => `${el.tagName.toLowerCase()}#${el.id}.${(el as HTMLElement).className}`),
   );
   expect(leaks, '[hidden]{display:none} loses to any author display rule').toEqual([]);
+});
+
+test('text that prints symbols is not turned into capitals', async ({ page, errors }) => {
+  void errors;
+  await open(page);
+
+  // Uppercased, α reads as A, β as B and a proof's c and s as other letters.
+  const shouted = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('main *'))
+      .filter(
+        (el) =>
+          el.matches('.strip-label, .tiny-note') ||
+          Array.from(el.childNodes).some((n) => n.nodeType === 3 && /[α-ωℓ]/.test(n.textContent ?? '')),
+      )
+      .filter((el) => getComputedStyle(el).textTransform !== 'none')
+      .map((el) => el.textContent?.trim()),
+  );
+  expect(shouted).toEqual([]);
 });
 
 for (const width of [1600, 1024, 768, 380]) {

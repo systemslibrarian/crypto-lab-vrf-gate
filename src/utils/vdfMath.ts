@@ -101,6 +101,17 @@ export function powerOfTwoDivmod(exponent: number, modulus: bigint): QuotientRem
   };
 }
 
+/**
+ * 2^exponent mod modulus by square-and-multiply: about log2(exponent) steps.
+ *
+ * The verifier calls this for r = 2^T mod ell. It used to take the remainder from
+ * `powerOfTwoDivmod`, which makes T doublings and builds the T-bit quotient only the prover
+ * needs, so checking a proof cost more than the squarings it is meant to replace.
+ */
 export function powerOfTwoMod(exponent: number, modulus: bigint): bigint {
-  return powerOfTwoDivmod(exponent, modulus).remainder;
+  if (!Number.isInteger(exponent) || exponent < 0) {
+    throw new Error('Exponent must be a non-negative integer');
+  }
+
+  return modPow(2n, BigInt(exponent), modulus);
 }

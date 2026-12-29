@@ -291,11 +291,11 @@ pre,
   z-index: 1;
 }
 
+/* Not .strip-label or .tiny-note: they print symbols, and capitals turn α into A, β into B and
+   the c and s of a proof into different letters. */
 .kicker,
 .section-index,
-.pane-label,
-.strip-label,
-.tiny-note {
+.pane-label {
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
@@ -652,7 +652,7 @@ pre,
 .strip-label {
   display: block;
   margin-bottom: 0.35rem;
-  font-size: 0.68rem;
+  font-size: 0.78rem;
   color: var(--text-muted);
 }
 
