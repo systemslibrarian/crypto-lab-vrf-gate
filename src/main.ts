@@ -615,7 +615,7 @@ function renderApp(): void {
                 </div>
               </div>
               <p class="tiny-note">
-                Two exponentiations replace tens of thousands of sequential squarings — that ratio is
+                Two exponentiations stand in for all T sequential squarings — that ratio is
                 what the verifier reports above. Read it as “verification versus recomputing the
                 chain”, not as a delay an adversary is forced to pay: here they are not.
               </p>
@@ -766,13 +766,13 @@ predictable within the reveal window.</pre>
               <tr><th scope="row">Post-quantum secure?</th><td>No</td><td>No</td></tr>
             </tbody>
           </table>
-          <p>Quantum computers already exist. Fault tolerance controls errors. The last row assumes Q-Day for these proofs, when a machine also has the scale and speed to compromise their public-key assumptions in practice.</p>
-          <p class="tiny-note">
-            For this Wesolowski construction, early-prediction resistance depends on a suitable group,
-            the sequentiality assumption, and a delay longer than the reveal window. The toy’s
-            group order is public. Its proof still checks the computed result.
-          </p>
         </div>
+        <p>Quantum computers already exist. Fault tolerance controls errors. The last row assumes Q-Day for these proofs, when a machine also has the scale and speed to compromise their public-key assumptions in practice.</p>
+        <p class="tiny-note">
+          For this Wesolowski construction, early-prediction resistance depends on a suitable group,
+          the sequentiality assumption, and a delay longer than the reveal window. The toy’s
+          group order is public. Its proof still checks the computed result.
+        </p>
         <article class="post-quantum-note fidelity-note">
           <h3>Cryptographic fidelity — what’s real here</h3>
           <p>

@@ -946,7 +946,7 @@ test('text that prints symbols is not turned into capitals', async ({ page, erro
 });
 
 for (const width of [1600, 1024, 768, 380]) {
-  test(`the VRF exhibit uses the full card and nothing in it is stretched or cut at ${width}px`, async ({
+  test(`the exhibits use their full cards and nothing is stretched or cut at ${width}px`, async ({
     page,
     errors,
   }) => {
@@ -972,6 +972,9 @@ for (const width of [1600, 1024, 768, 380]) {
           .filter((el) => el.scrollWidth > el.clientWidth)
           .map((el) => el.textContent),
         proofLinesCut: proof.scrollHeight - proof.clientHeight,
+        notesCut: Array.from(document.querySelectorAll('#exhibit-deployments p'))
+          .filter((el) => el.getBoundingClientRect().width > box('.deployment-grid').width + 1)
+          .map((el) => el.textContent?.trim().slice(0, 40)),
         belowBeaconLog: box('.beacon-log-card').bottom - box('.beacon-log').bottom,
       };
     });
@@ -980,6 +983,7 @@ for (const width of [1600, 1024, 768, 380]) {
     expect(layout.tallestButton, 'buttons keep their own height').toBeLessThan(70);
     expect(layout.overflowing, 'headings and formulas stay inside their boxes').toEqual([]);
     expect(layout.proofLinesCut, 'the whole proof is visible').toBeLessThanOrEqual(1);
+    expect(layout.notesCut, 'only the table scrolls sideways, not the notes under it').toEqual([]);
     expect(layout.belowBeaconLog, 'the beacon log reaches the foot of its pane').toBeLessThan(24);
   });
 }
