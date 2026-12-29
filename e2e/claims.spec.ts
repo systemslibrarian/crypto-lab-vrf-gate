@@ -1007,6 +1007,6 @@ test('the page never sells the toy VDF as providing a delay', async ({ page, err
   expect(fidelity).toContain('Example 10');
   expect(fidelity).toMatch(/proof JSON is a\s+teaching display/);
   expect(fidelity).toContain('λ(N) = lcm(p − 1, n − 1)');
-  expect(fidelity).toContain('single');
+  expect(fidelity).toMatch(/identical output from\s+two short modular exponentiations/);
   expect(fidelity).toContain('Never reuse these parameters for anything real');
 });
