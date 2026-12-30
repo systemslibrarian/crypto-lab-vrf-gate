@@ -1,6 +1,6 @@
 import { utf8ToBytes } from '../src/utils/bytes.js';
-import { powerOfTwoDivmod, powerOfTwoMod } from '../src/utils/vdfMath.js';
-import { TOY_PARAMS, hashToGroup, hashToPrime, isProbablePrime, skipVdfDelay, vdfEval, vdfProve, vdfVerify } from '../src/vdf.js';
+import { jacobi, powerOfTwoDivmod, powerOfTwoMod } from '../src/utils/vdfMath.js';
+import { TOY_PARAMS, claimNegatedOutput, hashToGroup, hashToPrime, isProbablePrime, skipVdfDelay, vdfEval, vdfProve, vdfVerify } from '../src/vdf.js';
 
 function assert(condition: boolean, message: string): void {
   if (!condition) {
@@ -30,6 +30,36 @@ async function main(): Promise<void> {
 
   const tampered = await vdfVerify(g, evaluation.y ^ 1n, proofBundle.proof, { ...TOY_PARAMS, T: 1 << 12, T_exp: 12 });
   assert(!tampered, 'Expected modified VDF output to fail verification');
+
+  // Euler's criterion on every small odd modulus, multiplied out over the factors of n.
+  for (let n = 3; n < 60; n += 2) {
+    for (let a = 0; a < n; a += 1) {
+      let expected = 1;
+      for (let p = 3, rest = n; rest > 1; p += 2) {
+        while (rest % p === 0) {
+          rest /= p;
+          const euler = Number(BigInt(a) ** BigInt((p - 1) / 2) % BigInt(p));
+          expected *= euler === p - 1 ? -1 : euler;
+        }
+      }
+      assert(jacobi(BigInt(a), BigInt(n)) === expected, `Wrong Jacobi symbol for ${a} mod ${n}`);
+    }
+  }
+
+  // -1 has order 2 in every RSA group, so N - y has a proof that satisfies the plain identity.
+  // The verifier must refuse it, at every T that the slider offers and for several inputs.
+  for (const T_exp of [12, 14, 16, 18]) {
+    const params = { ...TOY_PARAMS, T: 1 << T_exp, T_exp };
+    for (const seed of ['beacon-seed', 'a', 'b', 'c']) {
+      const input = await hashToGroup(utf8ToBytes(seed), params.N);
+      const y = skipVdfDelay(input, params)?.y ?? 0n;
+      const honest = await vdfProve(input, y, params);
+      assert(await vdfVerify(input, y, honest.proof, params), 'Expected the honest output to verify');
+      const claim = await claimNegatedOutput(input, y, params);
+      assert(claim.y === params.N - y && claim.identityHolds, 'Expected the plain identity to pass for N - y');
+      assert(!(await vdfVerify(input, claim.y, claim.proof, params)), 'Expected N - y to be refused');
+    }
+  }
 
   const prime = await hashToPrime(g, evaluation.y, 1 << 12);
   assert(isProbablePrime(prime), 'hashToPrime did not return a prime');

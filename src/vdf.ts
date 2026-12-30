@@ -1,5 +1,5 @@
 import { bigintToBytes, bytesToBigInt, concatBytes } from './utils/bytes.js';
-import { gcd, lcm, mod, modPow, powerOfTwoDivmod, powerOfTwoMod, repeatedSquaring } from './utils/vdfMath.js';
+import { gcd, jacobi, lcm, mod, modPow, powerOfTwoDivmod, powerOfTwoMod, repeatedSquaring } from './utils/vdfMath.js';
 
 export interface VDFParams {
   N: bigint;
@@ -235,6 +235,46 @@ export async function vdfProve(
   return { proof, prime };
 }
 
+export interface FalseOutputClaim {
+  /** N - y, which is not the output of the squaring chain. */
+  y: bigint;
+  proof: bigint;
+  prime: bigint;
+  /** Whether pi^ell * g^r = N - y (mod N). Computed, not assumed. */
+  identityHolds: boolean;
+  /** Jacobi symbols of the honest y and of N - y. */
+  honestSymbol: number;
+  claimedSymbol: number;
+}
+
+/**
+ * A false output with a proof that satisfies the Wesolowski identity.
+ *
+ * Everybody knows an element of order 2 in an RSA group: -1. ell is odd, so (-1)^ell = -1. A
+ * prover who has y derives ell for (g, N - y, T), takes N - g^q as the proof, and the identity
+ * then gives N - y. No factor of N is used. In a beacon whose result is SHA-256(y), accepting
+ * both would let whoever runs the VDF choose between two results.
+ */
+export async function claimNegatedOutput(
+  g: bigint,
+  y: bigint,
+  params: VDFParams,
+): Promise<FalseOutputClaim> {
+  const claimed = mod(-y, params.N);
+  const honest = await vdfProve(g, claimed, params);
+  const proof = mod(-honest.proof, params.N);
+  const remainder = powerOfTwoMod(params.T, honest.prime);
+  const left = mod(modPow(proof, honest.prime, params.N) * modPow(g, remainder, params.N), params.N);
+  return {
+    y: claimed,
+    proof,
+    prime: honest.prime,
+    identityHolds: left === claimed,
+    honestSymbol: jacobi(y, params.N),
+    claimedSymbol: jacobi(claimed, params.N),
+  };
+}
+
 export async function vdfVerify(
   g: bigint,
   y: bigint,
@@ -247,7 +287,7 @@ export async function vdfVerify(
   if (
     params.N <= 1n ||
     !Number.isSafeInteger(params.T) ||
-    params.T < 0 ||
+    params.T < 1 ||
     g < 0n ||
     g >= params.N ||
     y < 0n ||
@@ -255,6 +295,14 @@ export async function vdfVerify(
     proof < 0n ||
     proof >= params.N
   ) {
+    return false;
+  }
+
+  // The identity alone also accepts N - y with a proof made for it: see claimNegatedOutput.
+  // After at least one squaring an honest y is a square, so its Jacobi symbol is +1. When
+  // N = 3 (mod 4) the symbol of -1 is -1, so N - y has symbol -1 and is refused here. A
+  // modulus of the other kind would need another rule, so it is refused too.
+  if (params.N % 4n !== 3n || jacobi(y, params.N) !== 1) {
     return false;
   }
 

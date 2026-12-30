@@ -29,6 +29,7 @@ import { powerOfTwoMod } from './utils/vdfMath.js';
 import {
   TOY_PARAMS,
   hashToGroup,
+  claimNegatedOutput,
   skipVdfDelay,
   vdfEval,
   vdfProve,
@@ -142,6 +143,9 @@ const VRF_VERIFY_RETIRED =
   'Inputs changed — nothing has been checked against them yet. Press Verify.';
 const VRF_UNIQUENESS_IDLE = 'Run the deterministic check to compare five proofs.';
 const VRF_COMPARE_IDLE = 'Compute the VRF to compare β for α and for your α′.';
+const NEGATE_IDLE =
+  'Everybody knows −1, and −1 squared is 1. So whoever has y can also make a proof for N − y. Evaluate first, then press “Claim the false output N − y”.';
+
 const BEACON_IDLE_SUMMARY =
   'Run a beacon round to see how withholding changes the RANDAO mix, and where a VDF of unknown order would sit in the pipeline to block selective prediction. Note that this page\'s toy VDF does not block it — its modulus has published factors, so the delay is zero. Exhibit 2\'s "Skip the delay" button demonstrates that.';
 
@@ -527,6 +531,7 @@ function renderApp(): void {
               <button id="vdf-evaluate" type="button">Evaluate VDF</button>
               <button id="vdf-skip" class="ghost-button" type="button">Skip the delay (λ shortcut)</button>
               <button id="vdf-verify" class="ghost-button" type="button">Verify Proof</button>
+              <button id="vdf-negate" class="ghost-button" type="button">Claim the false output N − y</button>
             </div>
             <p id="vdf-skip-status" class="status-pill" data-tone="neutral" role="status" aria-live="polite">
               The factors of N are published, so the delay can be skipped outright. Press “Skip the
@@ -579,6 +584,9 @@ function renderApp(): void {
               </div>
             </div>
             <p id="vdf-verify-status" class="status-pill" data-tone="neutral" role="status" aria-live="polite">Evaluate the VDF to produce a proof bundle.</p>
+            <p id="vdf-negate-status" class="status-pill" data-tone="neutral" role="status" aria-live="polite">
+              ${NEGATE_IDLE}
+            </p>
             <div class="timing-callouts">
               <div class="callout-card">
                 <h3>Measured in this browser</h3>
@@ -608,6 +616,11 @@ function renderApp(): void {
                 π = g^q mod N. The verifier confirms the identity:
               </p>
               <p class="math-equation">π<sup>ℓ</sup> · g<sup>r</sup> ≡ y (mod N)</p>
+              <p>
+                It also checks that the Jacobi symbol of y modulo N is +1. Every honest y is a square,
+                so its symbol is +1. For this N the symbol of −1 is −1, so the check refuses N − y,
+                which the identity alone would accept.
+              </p>
               <div class="metric-grid">
                 <div class="metric-card">
                   <span class="strip-label">r = 2^T mod ℓ</span>
@@ -1326,6 +1339,7 @@ function clearVdfResultReadout(): void {
   requireElement<HTMLElement>('#vdf-proof').textContent = '—';
   requireElement<HTMLElement>('#vdf-math-r').textContent = 'Verify a proof to populate r.';
   updateVdfProgress(0, 0, 0, 0);
+  setStatus(requireElement<HTMLElement>('#vdf-negate-status'), NEGATE_IDLE, 'neutral');
   setStatus(
     requireElement<HTMLElement>('#vdf-verify-status'),
     'Parameters changed — evaluate the VDF again to produce a proof for these settings.',
@@ -1477,6 +1491,40 @@ async function verifyCurrentVdf(): Promise<void> {
   }
 
   setStatus(requireElement<HTMLElement>('#vdf-verify-status'), '✗ INVALID — the VDF proof did not verify.', 'bad');
+}
+
+/**
+ * Make the one forgery that needs neither luck nor a factor of N, and give it to the same
+ * verifier. In a beacon that publishes SHA-256(y) it would be a choice between two results.
+ */
+async function claimFalseVdfOutput(): Promise<void> {
+  const result = appState.vdf.result;
+  const params = appState.vdf.resultParams;
+  const status = requireElement<HTMLElement>('#vdf-negate-status');
+
+  if (!result || !params) {
+    setStatus(status, 'Evaluate the VDF first. The false output is made from y.', 'bad');
+    return;
+  }
+
+  const claim = await claimNegatedOutput(result.input, result.output, params);
+  const accepted = await vdfVerify(result.input, claim.y, claim.proof, params);
+
+  if (result !== appState.vdf.result) {
+    return;
+  }
+
+  const sign = (symbol: number): string => (symbol > 0 ? '+1' : symbol < 0 ? '−1' : '0');
+  setStatus(
+    status,
+    `N − y = ${shortHex(claim.y, 12)} with a new proof, made without a factor of N. ` +
+      `The identity π^ℓ · g^r = N − y (mod N) ${claim.identityHolds ? 'holds' : 'does not hold'}. ` +
+      `Jacobi symbol modulo N: ${sign(claim.honestSymbol)} for y, which is a square, and ${sign(claim.claimedSymbol)} for N − y. ` +
+      (accepted
+        ? '✗ The verifier ACCEPTED it — treat this page as broken.'
+        : '✓ REFUSED: the verifier checks the symbol as well as the identity. The beacon below publishes SHA-256(y), so accepting both would let whoever runs the VDF choose between two results.'),
+    accepted ? 'bad' : 'warn',
+  );
 }
 
 async function sha256BigInt(value: bigint): Promise<Uint8Array> {
@@ -1721,6 +1769,9 @@ function bindControls(): void {
   });
   requireElement<HTMLButtonElement>('#vdf-verify').addEventListener('click', async () => {
     await verifyCurrentVdf();
+  });
+  requireElement<HTMLButtonElement>('#vdf-negate').addEventListener('click', async () => {
+    await claimFalseVdfOutput();
   });
   requireElement<HTMLInputElement>('#beacon-validators').addEventListener('input', (event) => {
     beaconRevision += 1;

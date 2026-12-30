@@ -588,6 +588,28 @@ test('the lambda shortcut lands on the identical y the squaring chain produced',
   expect(skipMs).toBeLessThan(Math.max(chainMs, 1));
 });
 
+test('the false output N − y satisfies the identity and the verifier refuses it', async ({ page, errors }) => {
+  void errors;
+  await open(page);
+  const status = page.locator('#vdf-negate-status');
+  await page.locator('#vdf-negate').click();
+  await expect(status).toContainText('Evaluate the VDF first');
+
+  await page.locator('#vdf-evaluate').click();
+  await expect(page.locator('#vdf-output')).not.toHaveText('—', { timeout: 60_000 });
+  await page.locator('#vdf-negate').click();
+  await expect(status).toContainText('REFUSED');
+  await expect(status).toContainText('(mod N) holds');
+  await expect(status).toContainText('+1 for y, which is a square, and −1 for N − y');
+  await expect(status).not.toContainText('ACCEPTED');
+
+  // The honest proof still verifies, and a new input takes the old claim down.
+  await page.locator('#vdf-verify').click();
+  await expect(page.locator('#vdf-verify-status')).toContainText('VERIFIED');
+  await page.locator('#vdf-exp').fill('12');
+  await expect(status).not.toContainText('REFUSED');
+});
+
 test('the shortcut states the equality whichever button is pressed first', async ({
   page,
   errors,

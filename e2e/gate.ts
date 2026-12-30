@@ -862,6 +862,11 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#vdf-math-r')).not.toHaveText('Verify a proof to populate r.');
   await scanAt('VDF proof verified; r populated');
 
+  await page.locator('#vdf-negate').click();
+  await expect(page.locator('#vdf-negate-status')).toContainText('REFUSED');
+  await expect(page.locator('#vdf-negate-status')).toHaveAttribute('data-tone', 'warn');
+  await scanAt('the false output N − y claimed and refused');
+
   // ── Exhibit 5: every deployment disclosure ────────────────────────────────
   // One is open at first paint; close it so the all-closed state is scanned
   // too, then open each in turn.

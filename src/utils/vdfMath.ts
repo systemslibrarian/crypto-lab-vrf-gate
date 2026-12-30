@@ -42,6 +42,31 @@ export function gcd(a: bigint, b: bigint): bigint {
   return x;
 }
 
+/** The Jacobi symbol (a/n) for odd n > 0, computed without the factors of n. */
+export function jacobi(a: bigint, n: bigint): -1 | 0 | 1 {
+  if (n <= 0n || (n & 1n) === 0n) {
+    throw new Error('The Jacobi symbol needs a positive odd modulus');
+  }
+
+  let x = mod(a, n);
+  let m = n;
+  let sign: -1 | 1 = 1;
+
+  while (x !== 0n) {
+    while ((x & 1n) === 0n) {
+      x >>= 1n;
+      const residue = m % 8n;
+      if (residue === 3n || residue === 5n) sign = sign === 1 ? -1 : 1;
+    }
+
+    [x, m] = [m, x];
+    if (x % 4n === 3n && m % 4n === 3n) sign = sign === 1 ? -1 : 1;
+    x %= m;
+  }
+
+  return m === 1n ? sign : 0;
+}
+
 export function lcm(a: bigint, b: bigint): bigint {
   if (a === 0n || b === 0n) {
     return 0n;
